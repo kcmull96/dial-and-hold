@@ -1,5 +1,5 @@
 // Dial & Hold offline cache. Bump VERSION whenever you upload new app files.
-const VERSION = 'dh-v14';
+const VERSION = 'dh-v19';
 const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon.png', 'apple-touch-icon-blaze.png', 'apple-touch-icon-nv.png', 'favicon-blaze.png', 'favicon-nv.png'];
 
 self.addEventListener('install', e => {
