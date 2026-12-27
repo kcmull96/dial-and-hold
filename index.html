@@ -2,14 +2,17 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dial &amp; Hold</title>
+<meta name="claude:search" content="Dial &amp; Hold is a phone app for rifle shooters: DOPE cards, a ballistic fire solution with elevation and windage clicks, a sight-in grid for zeroing a scope, and factory or custom load data per rifle. It uses a dark tactical look with tan, orange or night-vision green themes. Similar to a ballistic calculator or range data book.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1290x2796.png"><link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1179x2556.png"><link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1170x2532.png"><link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1284x2778.png"><link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1125x2436.png"><link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-828x1792.png"><link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-750x1334.png">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="apple-mobile-web-app-title" content="Dial &amp; Hold"><meta name="application-name" content="Dial &amp; Hold">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0D1117">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#15120D">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Archivo+Narrow:wght@500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0D1117;--panel:#161B22;--line:#30363D;--ink:#F0F6FC;--mute:#8B949E;--acc:#FF9F0A;--blue:#3080F8;--paper:#161B22;--pink:#F0F6FC;--warn:#F85149;--field:#0D1117;--cyan:#39D0FF;--glow:#3080F8}
+:root{}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Archivo Narrow",system-ui,sans-serif}
@@ -20,13 +23,13 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 summary{padding:10px 12px;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.6px;color:var(--acc)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:0 12px 12px}
 label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
-input,select{background:#14160f;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px 8px;font:15px "IBM Plex Mono",monospace;width:100%}
+input,select{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px 8px;font:15px "IBM Plex Mono",monospace;width:100%}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
 .chip{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 13px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--acc);color:#1b1b18;border-color:var(--acc)}
+.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 12px;font:600 13px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;cursor:pointer}
-.btn.pri{background:var(--acc);color:#1b1b18;border-color:var(--acc)}
-.btn.del{color:#e58b77;border-color:#6b3a2f}
+.btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.btn.del{color:var(--warn);border-color:#6b3a2f}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .card{background:var(--paper);color:var(--pink);border-radius:6px;padding:12px 12px 10px;margin:10px 0 16px;border:2px solid #111;box-shadow:0 4px 18px #0006}
 .card h2{margin:0;font-size:19px;text-transform:uppercase;letter-spacing:.4px}
@@ -57,30 +60,30 @@ tr.trans td.v{color:var(--warn);font-weight:600}
 .mvbar{padding:0 12px 12px}.mvlbl{font-size:12px;color:var(--mute);margin-bottom:4px}
 .mvrow{display:flex;gap:6px;align-items:center}.mvrow input{flex:1;font-size:20px;font-weight:600;text-align:center;padding:8px}
 .btn.step{min-width:56px;font-size:16px;padding:9px 0}.unit{color:var(--mute);font:13px "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
-.cardbar{display:flex;justify-content:flex-end;margin-top:8px}.cardbar .btn{color:#1b1b18;border-color:#1b1b18;padding:6px 10px}
+.cardbar{display:flex;justify-content:flex-end;margin-top:8px}.cardbar .btn{color:var(--onacc);border-color:var(--onacc);padding:6px 10px}
 .btn:disabled{opacity:.45;cursor:not-allowed}.pdfrow{align-items:flex-end}
 .shotout{padding:0 12px 12px}
 .dial{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.dial>div{background:#14160f;border:1px solid var(--line);border-radius:8px;padding:10px}
+.dial>div{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px}
 .dial .k{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
 .dial .v{font:600 26px "IBM Plex Mono",monospace;color:var(--acc);line-height:1.15}
 .dial .c{font:14px "IBM Plex Mono",monospace}
 .shotmeta{font:12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:8px;line-height:1.5}
 .tabs{display:flex;gap:0;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tab{flex:1;background:var(--panel);color:var(--ink);border:0;padding:10px;font:700 14px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer}
-.tab.on{background:var(--acc);color:#1b1b18}
+.tab.on{background:var(--acc);color:var(--onacc)}
 .bul{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:0 12px 10px;padding:10px;border:1px solid var(--line);border-radius:6px;position:relative}
 .bul .x{position:absolute;top:4px;right:6px}
-.x{background:none;border:0;color:#e58b77;font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
+.x{background:none;border:0;color:var(--warn);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
 .mxwrap{overflow-x:auto;padding:0 12px 6px}
 table.mx{border-collapse:collapse;font:13px "IBM Plex Mono",monospace;min-width:100%}
 .mx th,.mx td{border:1px solid var(--line);padding:0;text-align:center}
-.mx thead th{background:#30352c}
-.mx td.pn{background:#30352c;min-width:120px}
+.mx thead th{background:var(--line)}
+.mx td.pn{background:var(--line);min-width:120px}
 .mx input{border:0;border-radius:0;background:transparent;text-align:center;padding:8px 4px;width:62px;font-size:14px}
 .mx td.pn input,.mx th.pn{text-align:left;width:118px}
 .mx .hcell{display:flex;align-items:center}
-.mx td.max{background:#c8605c}.mx td.max input{color:#fff;font-weight:600}
+.mx td.max{background:var(--warn)}.mx td.max input{color:#fff;font-weight:600}
 .mx.marking td.cell{cursor:pointer;outline:1px dashed #d9a44166}
 .mx.marking td.cell input{pointer-events:none}
 .lad{margin:0 12px 10px;border:1px solid var(--line);border-radius:6px;padding:8px}
@@ -93,9 +96,9 @@ table.lt{width:100%;border-collapse:collapse;font:13px "IBM Plex Mono",monospace
 .lt th{font:700 10px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;text-transform:uppercase;color:var(--mute);text-align:center;padding:2px;border:0}
 .lt td{padding:2px;border:0;text-align:center}
 .lt input{padding:6px 4px;text-align:center;font-size:14px}
-.fl{background:#14160f;border:1px solid var(--line);color:var(--mute);border-radius:4px;padding:6px 0;width:100%;font:600 11px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;cursor:pointer}
-.fl.on{background:var(--acc);color:#1b1b18;border-color:var(--acc)}
-.fl.on.mx{background:#c8605c;border-color:#c8605c;color:#fff}
+.fl{background:var(--field);border:1px solid var(--line);color:var(--mute);border-radius:4px;padding:6px 0;width:100%;font:600 11px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;cursor:pointer}
+.fl.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.fl.on.mx{background:var(--warn);border-color:var(--warn);color:#fff}
 .rigbar{display:flex;gap:8px;margin:6px 0 2px}.rigbar select{flex:1;font:700 16px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;padding:9px 10px}
 .panel{background:var(--panel);border:1px solid var(--acc);border-radius:8px;padding:10px 12px;margin:8px 0 12px}
 .panel h3{margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--acc)}
@@ -105,26 +108,26 @@ table.lt{width:100%;border-collapse:collapse;font:13px "IBM Plex Mono",monospace
 .syncdot.ok{background:#7fb069}.syncdot.warn{background:var(--acc)}.syncdot.off{background:#6b6b5e}
 .zcwrap{padding:0 12px 12px}
 .seg{display:flex;gap:4px}.seg input{flex:1;min-width:0}.seg select{width:auto;flex:none}
-.zcout{margin-top:8px;font:13px "IBM Plex Mono",monospace;background:#14160f;border:1px solid var(--line);border-radius:6px;padding:8px 10px;line-height:1.5}
-.zcout b{color:var(--acc)}.zcout .warn{color:#e58b77}
+.zcout{margin-top:8px;font:13px "IBM Plex Mono",monospace;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;line-height:1.5}
+.zcout b{color:var(--acc)}.zcout .warn{color:var(--warn)}
 .meta .lim{grid-column:1/-1;font-weight:600}
 .meta .zc{grid-column:1/-1;border-top:1px dashed #999;margin-top:3px;padding-top:3px}
 .meta .zc.no{color:#8a8576}
 .req{font-size:10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px;margin-left:4px}
-.errmsg{background:#4a2620;border:1px solid #c8605c;color:#f3c7bf;border-radius:6px;padding:8px 10px;margin:8px 0 0;font-size:13px}
-input.bad,select.bad{border-color:#c8605c;box-shadow:0 0 0 1px #c8605c}
+.errmsg{background:color-mix(in srgb,var(--warn) 18%,var(--panel));border:1px solid var(--warn);color:color-mix(in srgb,var(--warn) 45%,var(--ink));border-radius:6px;padding:8px 10px;margin:8px 0 0;font-size:13px}
+input.bad,select.bad{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
 .rigbar .btn{flex:none}
 
 /* ===== Theme: Obsidian / Slate / Amber fire solution / Laser Blue windage ===== */
 input,select{background:var(--field);border-color:var(--line)}
-input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px #FF9F0A33}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 20%,transparent)}
 details{border-color:var(--line)}
 summary{color:var(--acc)}
 .chip{background:var(--panel);border-color:var(--line)}
 .chip.on,.btn.pri,.toast{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .btn{border-color:var(--line)}
 .btn:hover{border-color:var(--mute)}
-.btn.del{color:var(--warn);border-color:#6E2B27}
+.btn.del{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--panel))}
 .panel{border-color:var(--acc)}
 .card{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 24px #0008}
 .meta{border-top:2px solid var(--acc);border-bottom:1px solid var(--line);color:var(--mute)}
@@ -132,106 +135,106 @@ summary{color:var(--acc)}
 .meta .zc{border-top:1px dashed var(--line);color:var(--blue)}
 .meta .zc.no{color:var(--mute)}
 th{border-bottom:2px solid var(--line);color:var(--mute)}
-td{border-bottom:1px solid #21262D}
-tr.z td{background:#1F2630}
-table.dope td.adj{background:#FF9F0A14;color:var(--acc);font-weight:700}
-table.dope tr:nth-child(even) td.adj{background:#FF9F0A22}
-table.dope tr.z td.adj{background:#FF9F0A3A}
-table.dope th.adj{background:#FF9F0A22;color:var(--acc)}
-table.dope td.adj.lr{background:#3080F814;color:var(--blue)}
-table.dope tr:nth-child(even) td.adj.lr{background:#3080F822}
-table.dope tr.z td.adj.lr{background:#3080F83A}
-table.dope th.adj.lr{background:#3080F822;color:var(--blue)}
-table.dope td.raw,table.dope th.raw{color:#6E7681}
+td{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,var(--panel))}
+tr.z td{background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
+table.dope td.adj{background:color-mix(in srgb,var(--acc) 8%,transparent);color:var(--acc);font-weight:700}
+table.dope tr:nth-child(even) td.adj{background:color-mix(in srgb,var(--acc) 13%,transparent)}
+table.dope tr.z td.adj{background:color-mix(in srgb,var(--acc) 23%,transparent)}
+table.dope th.adj{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc)}
+table.dope td.adj.lr{background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blue)}
+table.dope tr:nth-child(even) td.adj.lr{background:color-mix(in srgb,var(--blue) 13%,transparent)}
+table.dope tr.z td.adj.lr{background:color-mix(in srgb,var(--blue) 23%,transparent)}
+table.dope th.adj.lr{background:color-mix(in srgb,var(--blue) 13%,transparent);color:var(--blue)}
+table.dope td.raw,table.dope th.raw{color:var(--mute)}
 table.dope tr.grp th{color:var(--mute)}
-table.dope tr.grp th.adj{background:#FF9F0A33;color:var(--acc)}
+table.dope tr.grp th.adj{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
 table.dope td.red{color:var(--warn)}
 .foot{color:var(--mute)}
 .cardbar .btn{color:var(--ink);border-color:var(--line)}
 .dial>div{background:var(--field);border-color:var(--line)}
 .dial>div:first-child .v{color:var(--acc)}
 .dial>div:nth-child(2) .v{color:var(--blue)}
-.dial>div:nth-child(2){border-color:#3080F855}
-.dial>div:first-child{border-color:#FF9F0A55}
+.dial>div:nth-child(2){border-color:color-mix(in srgb,var(--blue) 33%,transparent)}
+.dial>div:first-child{border-color:color-mix(in srgb,var(--acc) 33%,transparent)}
 .zcout{background:var(--field);border-color:var(--line)}
 .zcout b{color:var(--acc)}
 .syncbox{border-color:var(--line)}
-.errmsg{background:#2D1416;border-color:var(--warn);color:#FFB4AE}
+.errmsg{background:color-mix(in srgb,var(--warn) 18%,var(--panel));border-color:var(--warn);color:color-mix(in srgb,var(--warn) 45%,var(--ink))}
 .req{color:var(--acc)}
 
 /* ===== HUD layer ===== */
 body{background:
-  radial-gradient(1200px 600px at 50% -10%,#3080F81a,transparent 60%),
-  linear-gradient(#3080F80b 1px,transparent 1px) 0 0/24px 24px,
-  linear-gradient(90deg,#3080F80b 1px,transparent 1px) 0 0/24px 24px,
+  radial-gradient(1200px 600px at 50% -10%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 60%),
+  linear-gradient(color-mix(in srgb,var(--blue) 4%,transparent) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,color-mix(in srgb,var(--blue) 4%,transparent) 1px,transparent 1px) 0 0/24px 24px,
   var(--bg)}
-.hudtop{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:1px solid #3080F855;padding-bottom:6px;margin-bottom:8px;position:relative}
+.hudtop{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:1px solid color-mix(in srgb,var(--blue) 33%,transparent);padding-bottom:6px;margin-bottom:8px;position:relative}
 .hudtop:after{content:"";position:absolute;left:0;bottom:-1px;width:90px;height:2px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-h1{font-family:Orbitron,"Archivo Narrow",system-ui,sans-serif;font-weight:800;font-size:clamp(14px,4.4vw,19px);letter-spacing:1.6px;white-space:nowrap;margin:4px 0 0;text-shadow:0 0 14px #3080F866}
+h1{font-family:Orbitron,"Archivo Narrow",system-ui,sans-serif;font-weight:800;font-size:clamp(14px,4.4vw,19px);letter-spacing:1.6px;white-space:nowrap;margin:4px 0 0;text-shadow:0 0 14px color-mix(in srgb,var(--blue) 40%,transparent)}
 .hudsys{font:600 9px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.5px;color:var(--cyan);white-space:nowrap;display:flex;align-items:center;gap:6px}
 .blink{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3FB950;box-shadow:0 0 8px #3FB950;animation:bl 2.4s infinite}
 @keyframes bl{50%{opacity:.25}}
 .hudstrip{display:flex;gap:6px;overflow-x:auto;margin:6px 0 12px;padding-bottom:2px}
-.hs{flex:none;border:1px solid #3080F844;background:#161B22cc;border-radius:3px;padding:4px 8px;display:flex;flex-direction:column;gap:1px;position:relative}
+.hs{flex:none;border:1px solid color-mix(in srgb,var(--blue) 27%,transparent);background:color-mix(in srgb,var(--panel) 80%,transparent);border-radius:3px;padding:4px 8px;display:flex;flex-direction:column;gap:1px;position:relative}
 .hs:before{content:"";position:absolute;left:-1px;top:-1px;width:6px;height:6px;border-left:2px solid var(--cyan);border-top:2px solid var(--cyan)}
 .hs i{font:600 8px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:1.2px;color:var(--mute)}
 .hs b{font:700 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);letter-spacing:.5px}
-details,.card,.panel,.traj{position:relative;border-radius:4px;background:linear-gradient(180deg,#161B22,#131820)}
+details,.card,.panel,.traj{position:relative;border-radius:4px;background:linear-gradient(180deg,var(--panel),var(--panel2))}
 details[open]:before,details[open]:after,.card:before,.card:after,.panel:before,.panel:after{content:"";position:absolute;width:12px;height:12px;pointer-events:none}
 details[open]:before,.card:before,.panel:before{left:-1px;top:-1px;border-left:2px solid var(--blue);border-top:2px solid var(--blue)}
 details[open]:after,.card:after,.panel:after{right:-1px;bottom:-1px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue)}
-details[open]{box-shadow:0 0 0 1px #3080F833,0 0 24px #3080F814}
+details[open]{box-shadow:0 0 0 1px color-mix(in srgb,var(--blue) 20%,transparent),0 0 24px color-mix(in srgb,var(--blue) 8%,transparent)}
 summary{font-family:Orbitron,"Archivo Narrow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:1.6px;display:flex;align-items:center;gap:8px;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:before{content:"▸";color:var(--blue);transition:transform .15s}
 details[open]>summary:before{transform:rotate(90deg)}
-summary .code{margin-left:auto;font:600 9px "IBM Plex Mono",ui-monospace,monospace;color:#3080F8aa;letter-spacing:1px}
+summary .code{margin-left:auto;font:600 9px "IBM Plex Mono",ui-monospace,monospace;color:color-mix(in srgb,var(--blue) 67%,transparent);letter-spacing:1px}
 .card h2{font-family:Orbitron,"Archivo Narrow",system-ui,sans-serif;font-size:15px;letter-spacing:1.4px}
 .chip{border-radius:3px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.3px}
-.chip.on{box-shadow:0 0 14px #FF9F0A66}
+.chip.on{box-shadow:0 0 14px color-mix(in srgb,var(--acc) 40%,transparent)}
 .btn{border-radius:3px}
-.btn.pri{box-shadow:0 0 12px #FF9F0A44}
+.btn.pri{box-shadow:0 0 12px color-mix(in srgb,var(--acc) 27%,transparent)}
 .dial>div{border-radius:4px;position:relative}
 .dial .v{text-shadow:0 0 16px currentColor}
-.dial>div:first-child{box-shadow:inset 0 0 22px #FF9F0A14}
-.dial>div:nth-child(2){box-shadow:inset 0 0 22px #3080F814}
+.dial>div:first-child{box-shadow:inset 0 0 22px color-mix(in srgb,var(--acc) 8%,transparent)}
+.dial>div:nth-child(2){box-shadow:inset 0 0 22px color-mix(in srgb,var(--blue) 8%,transparent)}
 /* trajectory chart */
-.traj{border:1px solid #3080F844;margin:10px 0;padding:8px 8px 6px}
+.traj{border:1px solid color-mix(in srgb,var(--blue) 27%,transparent);margin:10px 0;padding:8px 8px 6px}
 .trajhead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .hudtag{font:600 9px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.3px;color:var(--cyan)}
-.seg3{display:flex;border:1px solid #3080F855;border-radius:3px;overflow:hidden}
+.seg3{display:flex;border:1px solid color-mix(in srgb,var(--blue) 33%,transparent);border-radius:3px;overflow:hidden}
 .segb{background:transparent;border:0;color:var(--mute);font:700 9px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1px;padding:6px 8px;cursor:pointer}
-.segb.on{background:#3080F833;color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.segb.on{background:color-mix(in srgb,var(--blue) 20%,transparent);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
 .readout{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 6px}
-.rg{border:1px solid #30363D;background:#0D1117;border-radius:3px;padding:4px 6px;display:flex;flex-direction:column;min-width:0}
+.rg{border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:4px 6px;display:flex;flex-direction:column;min-width:0}
 .rg .k{font:600 8px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.2px;color:var(--mute)}
 .rg .v,.rg .big{font:700 15px "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
 .rg .big{font-size:18px;color:var(--ink)}.rg .big small{font-size:10px;color:var(--mute)}
 .rg .s{font:10px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap}
-.rg.a{border-color:#FF9F0A66}.rg.a .v{color:var(--acc);text-shadow:0 0 10px #FF9F0A66}
-.rg.b{border-color:#3080F866}.rg.b .v{color:var(--blue);text-shadow:0 0 10px #3080F866}
+.rg.a{border-color:color-mix(in srgb,var(--acc) 40%,transparent)}.rg.a .v{color:var(--acc);text-shadow:0 0 10px color-mix(in srgb,var(--acc) 40%,transparent)}
+.rg.b{border-color:color-mix(in srgb,var(--blue) 40%,transparent)}.rg.b .v{color:var(--blue);text-shadow:0 0 10px color-mix(in srgb,var(--blue) 40%,transparent)}
 .rg .v.w{color:var(--ink)}.rg .v.bad{color:var(--warn)}
 .plot{position:relative}
 .vals{display:contents}
-.rgin{border-color:#39D0FF66}
+.rgin{border-color:color-mix(in srgb,var(--cyan) 40%,transparent)}
 .rin{display:flex;align-items:center;gap:3px;margin-top:2px}
-.rinput{width:100%;min-width:0;padding:2px 2px;background:transparent;border:0;border-bottom:1px solid #39D0FF66;border-radius:0;font:700 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);text-align:center;-moz-appearance:textfield}
+.rinput{width:100%;min-width:0;padding:2px 2px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--cyan) 40%,transparent);border-radius:0;font:700 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);text-align:center;-moz-appearance:textfield}
 .rinput::-webkit-outer-spin-button,.rinput::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .rinput:focus{box-shadow:none;border-bottom-color:var(--acc)}
-.rb{flex:none;width:24px;height:24px;border:1px solid #3080F855;background:#161B22;color:var(--cyan);border-radius:3px;font:700 14px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer;padding:0;line-height:1}
+.rb{flex:none;width:24px;height:24px;border:1px solid color-mix(in srgb,var(--blue) 33%,transparent);background:var(--panel);color:var(--cyan);border-radius:3px;font:700 14px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer;padding:0;line-height:1}
 .chsvg{display:block;width:100%;height:200px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
-.chsvg .gl{stroke:#3080F81f;stroke-width:1}.chsvg .gl.v{stroke-dasharray:2 3}
-.chsvg .ax{fill:#8B949E;font:9px "IBM Plex Mono",ui-monospace,monospace}.chsvg .ax.u{fill:#39D0FF;font-weight:600}
+.chsvg .gl{stroke:color-mix(in srgb,var(--blue) 12%,transparent);stroke-width:1}.chsvg .gl.v{stroke-dasharray:2 3}
+.chsvg .ax{fill:var(--mute);font:9px "IBM Plex Mono",ui-monospace,monospace}.chsvg .ax.u{fill:var(--cyan);font-weight:600}
 .chsvg .thr{stroke-width:1;stroke-dasharray:4 3;opacity:.85}.chsvg .thl{font:600 8px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.8px}
 .chsvg .curve{filter:drop-shadow(0 0 4px currentColor)}
-.chsvg .cl{stroke:#F0F6FC;stroke-width:1;stroke-dasharray:3 2;opacity:.7}
+.chsvg .cl{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 2;opacity:.7}
 .chsvg .cr{stroke-width:1.2;opacity:.6}
 .traj.live .chsvg .cr{animation:pulse .9s infinite}
 @keyframes pulse{50%{opacity:.15}}
-.trajhint{font:9px "IBM Plex Mono",ui-monospace,monospace;color:#6E7681;text-align:center;letter-spacing:.6px;margin-top:2px}
+.trajhint{font:9px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);text-align:center;letter-spacing:.6px;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.blink,.traj.live .chsvg .cr{animation:none}}
 .badge{display:inline-block;vertical-align:middle;font:700 9px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1px;padding:2px 6px;border-radius:3px;margin-left:6px}
-.badge.est{color:var(--acc);border:1px solid #FF9F0A88}
+.badge.est{color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 53%,transparent)}
 .badge.bad{color:#fff;background:var(--warn)}
 .chip .ce{font-size:9px;color:var(--acc);margin-left:5px;opacity:.8;letter-spacing:.5px}
 .chip.on .ce{color:var(--bg)}
@@ -241,7 +244,7 @@ label.chk input{width:18px;height:18px;flex:none;accent-color:var(--acc)}
 
 .hudbar{display:flex;gap:6px;margin:-4px 0 12px;flex-wrap:wrap}
 .hudbar .btn{font:700 11px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.2px;padding:9px 10px}
-.btn.tg.on{background:#3080F833;border-color:var(--blue);color:var(--ink)}
+.btn.tg.on{background:color-mix(in srgb,var(--blue) 20%,transparent);border-color:var(--blue);color:var(--ink)}
 .rmb{flex:1}
 /* Range Mode */
 html.rmopen,html.rmopen body{overflow:hidden}
@@ -251,30 +254,30 @@ html.rmopen,html.rmopen body{overflow:hidden}
 .rmtop .btn{width:48px;font-size:18px;padding:0}
 .rmload{font:700 15px "IBM Plex Mono",ui-monospace,monospace;padding:10px}
 .rmres{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rmbox{border:1px solid var(--line);border-radius:6px;padding:10px 10px 8px;background:#0b0f14}
-.rmbox.a{border-color:#FF9F0A88;box-shadow:inset 0 0 30px #FF9F0A1a}.rmbox.b{border-color:#3080F888;box-shadow:inset 0 0 30px #3080F81a}
+.rmbox{border:1px solid var(--line);border-radius:6px;padding:10px 10px 8px;background:var(--bg)}
+.rmbox.a{border-color:color-mix(in srgb,var(--acc) 53%,transparent);box-shadow:inset 0 0 30px color-mix(in srgb,var(--acc) 10%,transparent)}.rmbox.b{border-color:color-mix(in srgb,var(--blue) 53%,transparent);box-shadow:inset 0 0 30px color-mix(in srgb,var(--blue) 10%,transparent)}
 .rmbox .k{font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.4px;color:var(--mute)}
 .rmbox .v{font:800 clamp(30px,10vw,46px)/1.1 "IBM Plex Mono",ui-monospace,monospace;margin:4px 0;white-space:nowrap}
-.rmbox.a .v{color:var(--acc);text-shadow:0 0 18px #FF9F0A77}.rmbox.b .v{color:var(--blue);text-shadow:0 0 18px #3080F877}
+.rmbox.a .v{color:var(--acc);text-shadow:0 0 18px color-mix(in srgb,var(--acc) 47%,transparent)}.rmbox.b .v{color:var(--blue);text-shadow:0 0 18px color-mix(in srgb,var(--blue) 47%,transparent)}
 .rmbox .s{font:600 14px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}
 .rmstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
 .rmstats span{border:1px solid var(--line);border-radius:4px;padding:5px;font:700 14px "IBM Plex Mono",ui-monospace,monospace;display:flex;flex-direction:column}
 .rmstats i{font:600 9px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:1px;color:var(--mute)}
 .rmstats .bad{color:var(--warn)}
 .rmbrk{font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-top:6px}
-.rmwarn{margin-top:6px;border:1px solid var(--warn);border-radius:4px;padding:6px 8px;color:#FFB4AE;font:600 12px "IBM Plex Mono",ui-monospace,monospace}
+.rmwarn{margin-top:6px;border:1px solid var(--warn);border-radius:4px;padding:6px 8px;color:color-mix(in srgb,var(--warn) 45%,var(--ink));font:600 12px "IBM Plex Mono",ui-monospace,monospace}
 .rmctl{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:10px}
 .rml{display:block;font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.4px;color:var(--cyan);margin-bottom:4px}
 .rmstep{display:flex;gap:5px;align-items:stretch}
-.rmstep button{flex:1;min-height:52px;background:#161B22;border:1px solid #3080F855;color:var(--ink);border-radius:5px;font:700 16px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
-.rmstep button:active{background:#3080F833}
-.rmstep input{flex:1.6;min-width:0;text-align:center;font:800 28px "IBM Plex Mono",ui-monospace,monospace;color:var(--acc);background:#0b0f14;border:1px solid #FF9F0A88;border-radius:5px;-moz-appearance:textfield}
+.rmstep button{flex:1;min-height:52px;background:var(--panel);border:1px solid color-mix(in srgb,var(--blue) 33%,transparent);color:var(--ink);border-radius:5px;font:700 16px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
+.rmstep button:active{background:color-mix(in srgb,var(--blue) 20%,transparent)}
+.rmstep input{flex:1.6;min-width:0;text-align:center;font:800 28px "IBM Plex Mono",ui-monospace,monospace;color:var(--acc);background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 53%,transparent);border-radius:5px;-moz-appearance:textfield}
 .rmstep input::-webkit-inner-spin-button{-webkit-appearance:none}
-.rmstep.sm b{flex:1.2;display:flex;align-items:center;justify-content:center;font:800 24px "IBM Plex Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;background:#0b0f14}
+.rmstep.sm b{flex:1.2;display:flex;align-items:center;justify-content:center;font:800 24px "IBM Plex Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;background:var(--bg)}
 .rmrow.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.clock{position:relative;width:100%;max-width:190px;aspect-ratio:1;margin:0 auto;border:1px dashed #3080F855;border-radius:50%}
-.ck{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:1px solid #3080F866;background:#161B22;color:var(--ink);font:700 13px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer;padding:0}
-.ck.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 14px #3080F8aa}
+.clock{position:relative;width:100%;max-width:190px;aspect-ratio:1;margin:0 auto;border:1px dashed color-mix(in srgb,var(--blue) 33%,transparent);border-radius:50%}
+.ck{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--blue) 40%,transparent);background:var(--panel);color:var(--ink);font:700 13px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer;padding:0}
+.ck.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 14px color-mix(in srgb,var(--blue) 67%,transparent)}
 .ckc{position:absolute;inset:34%;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center}
 .ckc span{font:600 8px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);letter-spacing:1px}
 /* Night: everything monochrome red to protect night vision */
@@ -286,14 +289,14 @@ html.night .rmbox,html.night .dial>div{box-shadow:none!important}
 html.night .ck.on{background:#888!important}
 html.night .rm{background:#000}
 /* table fit */
-table.dope th:first-child,table.dope td:first-child{position:sticky;left:0;z-index:1;background:#161B22}
-table.dope tr.z td:first-child{background:#1F2630}
+table.dope th:first-child,table.dope td:first-child{position:sticky;left:0;z-index:1;background:var(--panel)}
+table.dope tr.z td:first-child{background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
 .colt{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:8px 0 2px}
 .colt span{font:600 9px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1px;color:var(--mute);margin-right:2px}
 .colt button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:3px;padding:4px 7px;font:600 10px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
-.colt button.on{border-color:var(--blue);color:var(--ink);background:#3080F822}
+.colt button.on{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 13%,transparent)}
 /* sync dot */
-.hs.sy .sd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#6E7681}
+.hs.sy .sd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle;background:var(--mute)}
 .hs.sy.ok .sd{background:#3FB950;box-shadow:0 0 8px #3FB950}.hs.sy.warn .sd{background:var(--acc)}
 .hs.sy.ok b{color:#7EE787}.hs.sy.warn b{color:var(--acc)}
 /* undo toast */
@@ -301,37 +304,37 @@ table.dope tr.z td:first-child{background:#1F2630}
 .toast button{background:var(--bg);color:var(--acc);border:0;border-radius:4px;padding:5px 10px;font:700 12px "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
 
 /* ===== Sections: quiet when closed, lit when open ===== */
-details.sec{margin:0 0 12px;border:1px solid #30363D;background:#161B22;transition:border-color .15s}
+details.sec{margin:0 0 12px;border:1px solid var(--line);background:var(--panel);transition:border-color .15s}
 details.sec>summary{display:grid;grid-template-columns:26px minmax(0,1fr) auto 30px;align-items:center;gap:10px;padding:11px 12px;min-height:58px;cursor:pointer;border-radius:4px;letter-spacing:0}
 details.sec>summary:before{content:none}
 details.sec>summary:hover{background:#ffffff06}
 details.sec>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.si{font-size:18px;line-height:1;color:#3080F8;text-align:center;filter:drop-shadow(0 0 6px #3080F855)}
+.si{font-size:18px;line-height:1;color:var(--blue);text-align:center;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--blue) 33%,transparent))}
 .st{display:flex;flex-direction:column;gap:3px;min-width:0}
 .st b{font:600 12px Orbitron,"Archivo Narrow",system-ui,sans-serif;letter-spacing:1.4px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 details.sec .st small{text-transform:none}
 .st small{font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 .st small b{font:inherit;color:var(--ink);letter-spacing:0}
 .st small .a{color:var(--acc)}.st small .bl{color:var(--blue)}.st small .w{color:var(--warn)}
-details.sec>summary .code{margin:0;font:600 9px "IBM Plex Mono",ui-monospace,monospace;color:#6E7681;letter-spacing:1px}
-.tog{width:30px;height:30px;border-radius:50%;border:1px solid #30363D;display:flex;align-items:center;justify-content:center;transition:all .2s}
+details.sec>summary .code{margin:0;font:600 9px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);letter-spacing:1px}
+.tog{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .2s}
 .tog:after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-details.sec[open]{border-color:#FF9F0A66;box-shadow:0 0 0 1px #FF9F0A22,0 8px 28px #0006}
-details.sec[open]>summary{background:linear-gradient(90deg,#FF9F0A1c,transparent 70%);border-bottom:1px solid #FF9F0A33;border-radius:4px 4px 0 0;box-shadow:inset 3px 0 0 var(--acc);margin-bottom:12px}
+details.sec[open]{border-color:color-mix(in srgb,var(--acc) 40%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 13%,transparent),0 8px 28px #0006}
+details.sec[open]>summary{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 11%,transparent),transparent 70%);border-bottom:1px solid color-mix(in srgb,var(--acc) 20%,transparent);border-radius:4px 4px 0 0;box-shadow:inset 3px 0 0 var(--acc);margin-bottom:12px}
 details.sec[open]>summary .st b{color:var(--acc)}
-details.sec[open]>summary .si{color:var(--acc);filter:drop-shadow(0 0 6px #FF9F0A66)}
-details.sec[open] .tog{border-color:var(--acc);background:#FF9F0A1a}
+details.sec[open]>summary .si{color:var(--acc);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 40%,transparent))}
+details.sec[open] .tog{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
 details.sec[open] .tog:after{border-color:var(--acc);transform:translateY(2px) rotate(-135deg)}
 .secbody{padding:0 12px 12px}
 @media (max-width:520px){details.sec>summary .code{display:none}details.sec>summary{grid-template-columns:24px minmax(0,1fr) 30px}}
 /* loads block */
-.loadsblk{border:1px solid #30363D;border-radius:4px;background:#131820;padding:10px 12px 4px;margin:0 0 12px}
+.loadsblk{border:1px solid var(--line);border-radius:4px;background:var(--panel2);padding:10px 12px 4px;margin:0 0 12px}
 .lbhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .lbt{font:600 11px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.6px;color:var(--mute)}
 .lbbtns{display:flex;gap:6px}
 .btn.sm{padding:7px 10px;font-size:12px}
 /* range mode bench button */
-.rmtop .btn.bench{width:auto;padding:0 12px;font:700 11px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.2px;color:var(--ink);border-color:var(--blue);background:#3080F81f}
+.rmtop .btn.bench{width:auto;padding:0 12px;font:700 11px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.2px;color:var(--ink);border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
 /* adaptive table: fewer columns -> bigger numbers */
 table.dope{width:100%;table-layout:auto}
 table.dope.n10 td,table.dope.n9 td{font-size:12px}
@@ -342,56 +345,56 @@ table.dope.n5 td,table.dope.n4 td,table.dope.n3 td,table.dope.n2 td{font-size:19
 table.dope.n7 th,table.dope.n6 th{font-size:11px}
 table.dope.n5 th,table.dope.n4 th,table.dope.n3 th{font-size:12px}
 /* row tracking */
-table.dope tbody tr:nth-child(even) td:not(.adj){background:#1a2029}
-table.dope tbody td{border-bottom:1px solid #262c35}
+table.dope tbody tr:nth-child(even) td:not(.adj){background:color-mix(in srgb,var(--ink) 3%,var(--panel))}
+table.dope tbody td{border-bottom:1px solid color-mix(in srgb,var(--line) 75%,var(--panel))}
 table.dope tbody tr{cursor:pointer}
-table.dope tbody tr.sel td{background:#3080F840!important;color:#fff}
+table.dope tbody tr.sel td{background:color-mix(in srgb,var(--blue) 25%,transparent)!important;color:#fff}
 table.dope tbody tr.sel td.adj:not(.lr){color:var(--acc)}
-table.dope tbody tr.sel td.lr{color:#8FB8FF}
+table.dope tbody tr.sel td.lr{color:color-mix(in srgb,var(--blue) 60%,var(--ink))}
 table.dope tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 table.dope tbody tr.sel td:last-child{box-shadow:inset -3px 0 0 var(--acc)}
 .ld .grid,.ld .zcwrap,.ld .mvbar{padding:0}
-.subh{display:flex;align-items:center;gap:8px;font:600 10px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.6px;color:var(--cyan);margin:16px 0 8px;padding-top:12px;border-top:1px solid #30363D}
+.subh{display:flex;align-items:center;gap:8px;font:600 10px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.6px;color:var(--cyan);margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .ld>.subh:first-child{margin-top:0;padding-top:0;border-top:0}
-.subh span{font:600 9px "IBM Plex Mono",ui-monospace,monospace;color:#3080F8;border:1px solid #3080F855;border-radius:3px;padding:1px 5px}
+.subh span{font:600 9px "IBM Plex Mono",ui-monospace,monospace;color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 33%,transparent);border-radius:3px;padding:1px 5px}
 .ld .mvlbl{display:none}
 .zcout b.bl{color:var(--blue)}
 .ld .chk{margin-top:8px}
-.ldact{margin:16px 0 0;padding-top:12px;border-top:1px solid #30363D}
+.ldact{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 /* ===== Fire solution on the card ===== */
 .fire{margin:10px 0 12px;padding:10px}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hb{border-radius:6px;padding:10px 10px 8px;background:#0b0f14;display:flex;flex-direction:column;min-width:0}
-.hb.a{border:1px solid #FF9F0A99;box-shadow:inset 0 0 28px #FF9F0A1f}
-.hb.b{border:1px solid #3080F899;box-shadow:inset 0 0 28px #3080F81f}
+.hb{border-radius:6px;padding:10px 10px 8px;background:var(--bg);display:flex;flex-direction:column;min-width:0}
+.hb.a{border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);box-shadow:inset 0 0 28px color-mix(in srgb,var(--acc) 12%,transparent)}
+.hb.b{border:1px solid color-mix(in srgb,var(--blue) 60%,transparent);box-shadow:inset 0 0 28px color-mix(in srgb,var(--blue) 12%,transparent)}
 .hb .k{font:700 10px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:1.6px;color:var(--mute)}
 .hb{overflow:hidden}
 .hb .v.long{font-size:clamp(20px,6vw,30px)}
 .hb .v{font:800 clamp(24px,7.6vw,40px)/1.08 "IBM Plex Mono",ui-monospace,monospace;margin:4px 0 2px;white-space:nowrap}
-.hb.a .v{color:var(--acc);text-shadow:0 0 18px #FF9F0A77}.hb.b .v{color:var(--blue);text-shadow:0 0 18px #3080F877}
+.hb.a .v{color:var(--acc);text-shadow:0 0 18px color-mix(in srgb,var(--acc) 47%,transparent)}.hb.b .v{color:var(--blue);text-shadow:0 0 18px color-mix(in srgb,var(--blue) 47%,transparent)}
 .hb .s{font:600 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fctl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 6px}
-.fc{border:1px solid #30363D;border-radius:4px;background:#0D1117;padding:5px 6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.fc{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:5px 6px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .fc .k{font:600 8.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.2px;color:var(--cyan)}
 .fc .rin{margin:0}
-.fc input{width:100%;min-width:0;padding:2px;background:transparent;border:0;border-bottom:1px solid #39D0FF55;border-radius:0;font:700 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);text-align:center;-moz-appearance:textfield}
+.fc input{width:100%;min-width:0;padding:2px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--cyan) 33%,transparent);border-radius:0;font:700 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);text-align:center;-moz-appearance:textfield}
 .fc input::-webkit-outer-spin-button,.fc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .fc input:focus{box-shadow:none;border-bottom-color:var(--acc)}
-.fc .rb{width:44px;height:38px;flex:none;font-size:20px;border-color:#3080F877;background:#1a2230}
-.fc .rb:active{background:#3080F844}
+.fc .rb{width:44px;height:38px;flex:none;font-size:20px;border-color:color-mix(in srgb,var(--blue) 47%,transparent);background:color-mix(in srgb,var(--blue) 10%,var(--panel))}
+.fc .rb:active{background:color-mix(in srgb,var(--blue) 27%,transparent)}
 @media (max-width:380px){.fc .rb{width:38px}.fc input{font-size:16px}.fc{padding:5px 4px}.fc .rin{gap:2px}}
 .fc select{padding:5px 6px;font:700 14px "IBM Plex Mono",ui-monospace,monospace;height:32px}
 .fire .readout.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0}
 .fire .readout .rg .v{font-size:14px}
 .fnote{font:11px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin:6px 2px 8px;line-height:1.5}
 .fnote .fw{color:var(--warn)}
-.fire .trajhead{border-top:1px solid #30363D;padding-top:8px}
+.fire .trajhead{border-top:1px solid var(--line);padding-top:8px}
 html.night .hb .v{color:#fff!important;text-shadow:none!important}
 html.night .hb{box-shadow:none!important}
 .fc.wide{margin:0 0 10px}
 .rngset .rin{display:flex;align-items:center;gap:3px}
-.rsv{flex:1;text-align:center;font:700 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);border-bottom:1px solid #39D0FF55;padding:2px}
-.fire .rngset+.trajhead{border-top:1px solid #30363D;padding-top:8px}
+.rsv{flex:1;text-align:center;font:700 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--cyan) 33%,transparent);padding:2px}
+.fire .rngset+.trajhead{border-top:1px solid var(--line);padding-top:8px}
 @media print{
   .traj,.hudstrip,.hudsys,.hudbar,.rm,.colt{display:none!important}
   body{background:#fff}.wrap{max-width:none;padding:0}
@@ -399,7 +402,7 @@ html.night .hb{box-shadow:none!important}
   .card{box-shadow:none;break-inside:avoid;margin:0 0 10px;page-break-inside:avoid}
 }
 
-.envdd{border:1px solid #30363D;border-radius:4px;background:#0D1117;margin:8px 0;box-shadow:none!important}
+.envdd{border:1px solid var(--line);border-radius:4px;background:var(--bg);margin:8px 0;box-shadow:none!important}
 .envdd:before,.envdd:after{display:none!important}
 .envdd>summary{display:flex;align-items:center;gap:8px;padding:6px 8px;cursor:pointer;list-style:none;min-height:40px}
 .envdd>summary::-webkit-details-marker{display:none}
@@ -408,11 +411,11 @@ html.night .hb{box-shadow:none!important}
 .envdd>summary .es{flex:1;text-transform:none;letter-spacing:0;min-width:0;font:600 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .envdd>summary .tog{width:26px;height:26px;flex:none}
 .envdd[open]>summary .tog:after{transform:translateY(2px) rotate(225deg)}
-.envdd[open]{border-color:#39D0FF55}
-.envdd[open]>summary{border-bottom:1px solid #30363D}
+.envdd[open]{border-color:color-mix(in srgb,var(--cyan) 33%,transparent)}
+.envdd[open]>summary{border-bottom:1px solid var(--line)}
 .egrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
 .egrid .full,.egrid .e-reset{grid-column:1/-1}
-.egrid .e-geo{border-color:#39D0FF66;color:var(--cyan)}
+.egrid .e-geo{border-color:color-mix(in srgb,var(--cyan) 40%,transparent);color:var(--cyan)}
 .egrid .e-geo:disabled{opacity:.6}
 .egrid input,.egrid select{min-width:0}
 
@@ -420,10 +423,176 @@ html,body{max-width:100%;overflow-x:clip;touch-action:pan-x pan-y;-webkit-text-s
 *{touch-action:manipulation}
 
 .hudtop h1{display:flex;align-items:center;gap:9px}
-.hudtop h1 .logo{width:30px;height:30px;border-radius:7px;flex:none;box-shadow:0 0 0 1px #30363D,0 0 12px #FF9F0A33}
+.hudtop h1 .logo{width:30px;height:30px;border-radius:7px;flex:none;box-shadow:0 0 0 1px var(--line),0 0 12px color-mix(in srgb,var(--acc) 20%,transparent)}
 .hudtop h1 .amp{color:var(--amber)}
+
+/* ===== factory ammo picker ===== */
+.seg2{display:flex;gap:6px;margin:2px 0 4px}.seg2 .btn{flex:1}
+.seg2 .btn.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.flist{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;color:var(--ink);cursor:pointer;font:inherit}
+.frow b{font:700 15px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;grid-column:1}
+.frow span{font-size:12px;color:var(--mute);grid-column:1}
+.frow .fnum{grid-column:2;grid-row:1/span 2;font:600 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);text-align:right}
+.frow.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.fadj{border:1px solid var(--acc);border-radius:6px;padding:10px;margin:4px 0 6px;background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.fmv{margin-top:8px;font-size:14px}.fmv b{color:var(--acc);font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hudstrip .hs.sy{cursor:pointer}
+
+/* ===== iPhone: home-screen app polish ===== */
+html{background:var(--bg)}
+html,body{overscroll-behavior-y:none}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.wrap{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.rm{padding-bottom:calc(24px + env(safe-area-inset-bottom));padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
+.toast{bottom:calc(18px + env(safe-area-inset-bottom))}
+button,.btn,.chip,summary,.hs,.frow,.rb,label.chk{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,select,textarea{-webkit-user-select:text;user-select:text}
+@media (hover:none){.btn:active,.chip:active,.rb:active,.frow:active{filter:brightness(1.25)}}
+
+@media print{html{background:#fff}.wrap{padding:0!important}}
+
+/* ===== load chips: bigger text, swipe arrows ===== */
+.chipwrap{position:relative}
+.chips{scrollbar-width:none;scroll-behavior:smooth;padding:2px 0 8px;gap:8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{font-size:16px;padding:11px 15px;letter-spacing:.2px}
+.chip .ce{font-size:10px}
+.chiparr{position:absolute;z-index:2;top:0;bottom:8px;width:44px;border:0;padding:0;display:flex;align-items:center;font:400 30px/1 system-ui,sans-serif;color:color-mix(in srgb,var(--ink) 70%,transparent);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.chiparr.l{left:0;justify-content:flex-start;padding-left:2px;background:linear-gradient(90deg,var(--panel2) 35%,color-mix(in srgb,var(--panel2) 0%,transparent))}
+.chiparr.r{right:0;justify-content:flex-end;padding-right:2px;background:linear-gradient(270deg,var(--panel2) 35%,color-mix(in srgb,var(--panel2) 0%,transparent))}
+.chipwrap.canL .chiparr.l,.chipwrap.canR .chiparr.r{opacity:1;pointer-events:auto}
+html.night .chiparr{color:#fff}
+
+/* ===== mobile-first column everywhere ===== */
+.wrap{max-width:560px}
+/* ===== header gear + settings sheet ===== */
+.hudtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gear{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--acc);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gear:active{filter:brightness(1.3)}
+html.sheet-open,html.sheet-open body{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.sheet[hidden]{display:none!important}
+.shhead{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 12px calc(14px + env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--panel)}
+.shhead b{font:700 14px Orbitron,"Archivo Narrow",sans-serif;letter-spacing:2px}
+.shbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px calc(12px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+.shbody>section{max-width:560px;margin:0 auto 18px}
+.shrig{display:flex;align-items:center;gap:10px;padding:10px calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--panel2)}
+.shrig label{font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.4px;color:var(--mute);white-space:nowrap;margin:0}
+.shrig select{flex:1;min-width:0;font-size:16px;font-weight:700;margin:0}
+.shfor{color:var(--acc);letter-spacing:1px}
+.shk{font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.6px;color:var(--mute);margin:0 2px 8px}
+.shbody details.sec{margin-bottom:8px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thm{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer;font:600 12px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.thm.on{border:2px solid var(--acc);padding:7px}
+.tsw{height:34px;border-radius:5px;border:1px solid;display:flex;align-items:flex-end;gap:4px;padding:5px}
+.tsw i{flex:1;height:8px;border-radius:2px}
+.tnm{text-align:center;line-height:1.2}
+
+/* factory / custom labels */
+.chip .ktag{display:inline-block;background:transparent;font-size:9px;letter-spacing:.8px;margin-left:7px;padding:2px 4px;border-radius:2px;vertical-align:2px}
+.chip .ktag.factory{border:1px solid color-mix(in srgb,var(--blue) 60%,transparent);color:var(--blue)}
+.chip .ktag.custom{border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);color:var(--acc)}
+.chip.on .ktag{border-color:color-mix(in srgb,var(--onacc) 45%,transparent);color:var(--onacc)}
+.badge.kind.factory{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 60%,transparent)}
+.badge.kind.custom{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.kindbar{border:1px solid var(--line);border-left-width:3px;border-radius:0;padding:8px 10px;margin:0 0 10px;font-size:13px;line-height:1.45}
+.kindbar b{font:700 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1px;margin-right:6px}
+.kindbar span{color:var(--mute);font-size:12px}
+.kindbar.f{border-left-color:var(--blue)}.kindbar.f b{color:var(--blue)}
+.kindbar.c{border-left-color:var(--acc)}.kindbar.c b{color:var(--acc)}
+
+/* ===== sight-in grid ===== */
+.hudbar .sib{border-color:color-mix(in srgb,var(--blue) 60%,transparent);color:var(--blue)}
+.hudbar .tg[data-short]{width:44px;padding-left:0;padding-right:0}
+.si .simode{font-size:13px;line-height:1.45;border-left:3px solid var(--acc);padding:6px 10px;background:var(--panel)}
+.si .simode b{font:700 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1px;color:var(--acc);margin-right:6px}
+.lnk{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}
+.sibar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sibar .rmstep{max-width:190px}
+.sigrid{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px}
+#siSvg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.sitools{display:flex;gap:6px}.sitools .btn{flex:1;padding:9px 4px;font-size:13px}
+.siout{display:flex;flex-direction:column;gap:6px}
+.sihint{font-size:14px;color:var(--mute);line-height:1.5}
+.sigrp{font:600 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.sictr{font:700 15px "IBM Plex Mono",ui-monospace,monospace}
+.siadj{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sa{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg)}
+.sa span{display:block;font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.3px;color:var(--mute)}
+.sa b{display:block;font:800 22px "IBM Plex Mono",ui-monospace,monospace;margin:2px 0;white-space:nowrap}
+.sa i{font-style:normal;font:600 13px "IBM Plex Mono",ui-monospace,monospace}
+.sa.e{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}.sa.e b{color:var(--acc)}
+.sa.w{border-color:color-mix(in srgb,var(--blue) 55%,transparent)}.sa.w b{color:var(--blue)}
+.sinote{font-size:12px;color:var(--mute);line-height:1.45}
+.sidone{border:1px solid var(--blue);color:var(--blue);border-radius:6px;padding:8px 10px;font-weight:700}
+.sicf{padding:13px;font-size:15px}
+html.night .sheet{filter:grayscale(1) brightness(.9) contrast(1.1)}
+
+/* ===== settings: sight-in and display ===== */
+.card .colt,.card .rngset{display:none!important}
+#shSight .si{display:flex;flex-direction:column;gap:10px}
+.dsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dsrow .btn.tg{min-width:110px}
+.dstep{display:flex;align-items:center;gap:6px}.dstep .btn{width:44px;padding:8px 0;font-size:18px}.dstep b{min-width:74px;text-align:center;font:700 15px "IBM Plex Mono",ui-monospace,monospace}
+.dsk{font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.4px;color:var(--mute);margin:12px 0 6px}
+.dscols{display:flex;flex-wrap:wrap;gap:6px}.dscols .btn.on{background:color-mix(in srgb,var(--acc) 18%,var(--panel));border-color:var(--acc);color:var(--ink)}
+.hudbar .rmb{flex:1 1 100%}
+
+/* zero load picture on each card */
+.poiv{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font-size:13px;color:var(--mute)}
+.poiv svg{width:40px;height:40px;flex:none;background:var(--field);border-radius:4px}
+.poiv b{color:var(--ink);font-weight:700}.poiv.z b{color:var(--acc);font:700 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1px}
+.poiv .w{color:var(--warn)}
+.zpanel{margin:0 0 8px}
+
+/* ===== help: ? buttons, tips, help sheet, tour ===== */
+.qh{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border-radius:50%;border:1px solid color-mix(in srgb,var(--mute) 70%,transparent);background:transparent;color:var(--mute);font:700 12px system-ui,sans-serif;padding:0;margin-left:6px;vertical-align:middle;cursor:pointer;letter-spacing:0;line-height:1;-webkit-tap-highlight-color:transparent;position:relative}
+.qh::after{content:"";position:absolute;inset:-10px}
+.qh:active{color:var(--acc);border-color:var(--acc)}
+.qh-demo{display:inline-flex;width:18px;height:18px;margin:0 2px}
+.rigbar .qh,.hudbar .qh{width:30px;height:30px;align-self:center;font-size:14px}
+.hudbar .rmb{flex:1 1 0}
+.rmtop .qh{width:40px;height:auto;border-radius:6px;margin:0}
+.ehelp{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute)}.ehelp .qh{margin:0 4px 0 0}
+.tipbox{border:1px dashed color-mix(in srgb,var(--acc) 60%,transparent);background:color-mix(in srgb,var(--acc) 7%,var(--panel));border-radius:6px;padding:9px 11px;margin:0 0 10px;font-size:13.5px;line-height:1.5}
+.tipbox b{color:var(--acc)}.tipbox .tbtns{display:flex;gap:16px;margin-top:6px}
+.helpov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.helpov[hidden]{display:none!important}
+.helpov.tour{background:transparent;pointer-events:none}.helpov.tour .helpcard{pointer-events:auto}
+.helpcard{width:100%;max-width:540px;max-height:78vh;overflow-y:auto;background:var(--panel);border:1px solid var(--acc);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:var(--ink)}
+.hhead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.hhead .hk{font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1.4px;color:var(--acc)}
+.hhead b{flex:1;font:700 16px "Archivo Narrow","Arial Narrow",system-ui,sans-serif}
+.hx{background:none;border:0;color:var(--mute);font-size:18px;width:36px;height:36px;cursor:pointer}
+.hbody{padding:12px 16px 4px;font-size:15px;line-height:1.55}
+.hbody h4{margin:0 0 6px;font:700 15px "Archivo Narrow","Arial Narrow",system-ui,sans-serif;color:var(--acc);letter-spacing:.3px}
+.hbody p{margin:0 0 10px}.hbody ol{margin:0 0 10px;padding-left:20px}.hbody li{margin:0 0 6px}
+.hbody dl{margin:0 0 10px}.hbody dt{font-weight:700;margin-top:6px}.hbody dd{margin:0 0 4px;color:var(--mute)}
+.hfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 14px}
+.hbtns{display:flex;gap:8px}.hdots{display:flex;gap:5px}.hdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.hdots i.on{background:var(--acc)}
+.tour-hl{position:relative;z-index:65;outline:2px solid var(--acc);outline-offset:4px;border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.55)}
+html.night .helpov{filter:grayscale(1) brightness(.9) contrast(1.1)}
 </style>
-<script>window.STANDALONE=true;</script><script>/** @license
+<script>
+window.THEMES={
+ fde:{name:'Flat Dark Earth',bg:'#15120D',panel:'#211C15',panel2:'#1B1711',field:'#120F0B',line:'#3A3226',ink:'#EFE6D3',mute:'#9C8F78',acc:'#D9A85C',blue:'#A3B86B',cyan:'#CDBE92',warn:'#E8664D',onacc:'#15120D'},
+ blaze:{name:'Blaze & Gunmetal',bg:'#111316',panel:'#1B1E23',panel2:'#16191D',field:'#0E1013',line:'#33383F',ink:'#F2F4F7',mute:'#8A929C',acc:'#FF5A1F',blue:'#4CC9F0',cyan:'#9AD8F0',warn:'#FF4D6A',onacc:'#111316'},
+ nv:{name:'Night Vision',bg:'#030603',panel:'#0A120B',panel2:'#071009',field:'#020402',line:'#1E3320',ink:'#D9FFE0',mute:'#6A9C72',acc:'#39FF6A',blue:'#7DF9FF',cyan:'#B6FF3B',warn:'#FF6B5E',onacc:'#021003'}
+};
+window.themeId=function(){var t;try{t=localStorage.getItem('dh_theme')}catch(e){}return THEMES[t]?t:'fde'};
+window.TH=function(k){return THEMES[themeId()][k]};
+window.applyTheme=function(id){if(id){try{localStorage.setItem('dh_theme',id)}catch(e){}}
+  var t=THEMES[themeId()],r=document.documentElement.style;
+  ['bg','panel','panel2','field','line','ink','mute','acc','blue','cyan','warn','onacc'].forEach(function(k){r.setProperty('--'+k,t[k])});
+  r.setProperty('--paper',t.panel);r.setProperty('--pink',t.ink);r.setProperty('--glow',t.blue);
+  document.documentElement.setAttribute('data-theme',themeId());
+  var id=themeId(),ai=document.querySelector('link[rel=apple-touch-icon]'),fi=document.querySelector('link[rel=icon]');if(ai)ai.setAttribute('href',id==='fde'?'apple-touch-icon.png':'apple-touch-icon-'+id+'.png');if(fi)fi.setAttribute('href',id==='fde'?'favicon.png':'favicon-'+id+'.png');
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.bg)};
+applyTheme();
+</script>
+<script>window.STANDALONE=true;</script><script src="config.js"></script><script>/** @license
  *
  * jsPDF - PDF Document creation from JavaScript
  * Version 2.5.1 Built on 2022-01-28T15:37:57.789Z
@@ -824,13 +993,48 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script></head><body>
 <div class="wrap">
 <div class="noprint">
-<div class="hudtop"><h1><img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAATH0lEQVR42oVa668d1XX/rbVn5sx53IevMb4Gv7ENBozBQAwGE4WgiA+VqrZSIvVTP0Wt1Ja0aVSpUvsh/ZRGUaX2H6jUh9T2Q5umaR6tTRJiwIAB1wT8AEMx4Lev7+O8ZmbvXz/Ma8+51+bIPnfOzJ6Zvfda67d+6yHTc5sAAiICQAgKBAJAQBanG+eLT/6D+XE+isx/APWVyWNvDElvBOtHE8Xr8tEkRIqz1fliONW7a/IA/nzXPCm3uSjeD+94zUd+zkduPUME1QhZ9V18FbtbXqkv5P8p9Tz9GbOWE4lJyRXDSZS76+8LhYVGgCzH588spldJLPDOV++VUmbeBkjxKu+ZUi9PRJoaxOKqAiBcrSrlGOaDZNVaAFIgxUvY3I/iwdWEIVpueL3BRikgQEF9wHzJ1ZzFEwXqRRRLzA9FmaXMUhEV5NfqMYIJeUp5XpirfflqlAdGa6kKJJ9xQH954Pd+c3hgp40IbSirOOEf/kvn5Q+jbgRHqUyXa6sWIMLxKN69D8Do3ClpxeXmeWomBMuHgPl2DhI8uSP9m68OlP7E4IhE8OZ5881/a8PTS/XfqYJDO90jW3kLwxQfhsptL6Un9e6IqAQBbRZt3RVt3UWbSRCKqEB9q5ZaASdeJ2uixCNbeWin0yYcBMUduagojvzV/8nTf90DVEoAg4gjBNKOyErdCgOttEchCgDOwjk6izRxwxUASBOmiQBQFRMCBAnnmOuyFMaQ60o74psXwqe+N6Ml0pZGx1/+0TJAUiqjEUhQGW4ul3J9CiiqF0BU6OFVrYgUiAkEYJYwzcSotHum29POFNM0unsngHj3PglCN1yx/RUO+7RWgkCiCAScBclcl2qnwlKmLGFTAKfSVAohWMDomsDLHFmqfW6AEihioCokh30GQXjHfHDnZjM1K8YwTZgm2c3rhTHHHTMzF0ZbJWzRZnb5Znblk/TaJVgrrRhqxGaskaXyboQ3jVVzLIA0aGBUhcONgb7WlxI3IQQcDSVqxffuD+e3ME2za5dGn37oVpaYJYDYpYVo0xYQw5OvmOl1ICWKtDsdrJ9v7Xwgvvfh9NKF8UdnOe5r3CUdrK2s3HfMbOwdG/6EDCojalpSgewV9rEGW0EYMhmDLt7zUHT3zmzhyvDUa/bmdYBiQphAW22IgrSLCwDM1KzGHdDRObd0c7xwdfz+O2Z2fbRt99TTzyefnB+dewdGJYxgLeEqqGAhFUJEyDU5TCCezETE1xKpvVdpCqISBK6/Eszd2dn/pF1Z7L921K0sStTSuF1yFYAkrcbt8em3AWjcprP5TjAINAghcCuLw7eOaW8m3vvI9Bd/bXDylezGFe304CytzY20slQfqvJZVd448LXFugJWHUWlSYpIGAM1dmUp3rO/tf3e4anj6aULGsXS6YEESc9BSg41QQgAdB5Ys8ARE0g7ZDLuv/5iOL+18+gz449Oj86e0k4XqsjX4NmeK12TzQ9KJZPZO+6u1IOUR7emAN68ENVOPn+QGhF1w3730cPanekfPwKbSSuGc77oaqpDz1kU/KE6XzLJ/LwqxyMY0z34nFtZHLz1kuQm4SwgZGECJA5sSQCc+DiUggqRgMzesbmESxFgmAmATljjOyBiFGLcYKV38FmI9o8f0VYbaqqZSeUTpKmiFdr5tJmFNVbHAqGzbjzsHnwW5MprR7XdhXN0DoVkIcAgBYB2UHLsgk7XZAgQdEJ2IxbxgRTOWjRwg+Xuo4ch0n/1f7TdhaqAIrUnrtgOpORCqC+XX1IxpcoTF4ipqu1u/9UjEOkeOOwGK2KCmmSJEOhG7ISsWVvuoCpfkcvWEY4+eopoYAfL8Z6HtDvdP35UO91c45veXm4RDpTIK7cKJsoTJEjtdPvHj2p3Ot79kB0siwl8KHcOjvVU8z/aeI43jeKlqkyTYG5ja/t9/eNHtBWXK2sSyZJOFLBb3O3x0+pkOcxDbu+b0FbcP36kteO+YO5OpmNoILXvl9WMSb1p+KS2nJkqnO3uf3J46jhsJmo8Jielk/DZcXlS8kfVP1Cd8RmcNOMoAGpgs+Gp4539h+CcqOQUy6fsfgilt4kOxQRu0I9377PLN9OLH2vUJlntKiYmjno1vjeUCaoptVZVNlHHgTn8t9rpxY/d8s149z43HIgxtwledYJaVBeNitIGnXa8eXty5q0gjhXWCFRgBEbFKFShAlVvEp4UJmJiqRVGmFNXNRQtR3pTdFZa8fD0W+HdO6XVIQE1KEY2KY5H5mqqHyhm2nbDtIsxam3dpTg7mrmmcbsmspV/IBIrNwbBcmISq9YJGjolnr6x4JkEgsjEM6Y1Q6hLlt1ogUl/go+JMa6/bG8udB84nFy4IK2W7V/PhgvIhhNht8xu2Ow5LKjAKH77sdELzw01Y9DuuGQMujWEKACRUs5fN//0RvfYR52VsbFsIE7pE2rsh4i0Zmef/NPozv1wmUuWF3757eTqr0iH2mcVMBNt2LvhK9+FDSUIx9feu/6zv8j6l0FXO0GwwUZz0hYabp/Lts8TYwH76MlajLUW5Y55++iW7FvflyPnuqNMWNGV1ZkIISAa9cJ1u8LZzbSONjWdOyAKupKKVizamHBKo3nTnhEFnNN4Bv0rE69XPyDOt0AFInApbApahRU4rP3PghnSgcxOu995fGU6ts1MkO/UvHhZDV3GzDJLmCUQ0+D/PqXXAMiYjZhmdCnErN6/YNKupdBWFTiBCFKLxK4RUQigijhEoGAmO9bbDV17tR8JK7hsUMEqdM/Db4iiAWiTYvYUUVdZcGMBq+L08sgRGuLnZ/QfT7SHqaEXTAJiFA/Oj7/xxWE7LOQWBVQRCQKBGBOIFiCfWUtnHWmzrAEXawfyt88L3k4CaGbMQALKi0vByx/Gy2NDb2sFEpicgQ8ryYkEUau9ceOGJ598Yv36uTLvAufsu++eefvkyZXllTSzq+QYQIMKFouQP5eSBp+7nMAnjkUyVxveh0BmkdmGrHOQtK4xF9V4dmb2G9/4/d/69ecJmPJ2C1y/sfTtv/zOj37806xxDwFtzT+m0RSc5YRHEglmd4oGRVJCVNRAZAJNgokwkuOhzVKXZI0wx8sN3CL9SkABs23bli8+c3iY8MqVa6PRKAe79evn5uemn332Sz/+yX83IgdS1PTu/+qtH8yCOIrAWdtf4ngoUeRbpGcDIsySePe+mR3boi1vwZ6GhAC1Nz0ZL99qFaLtdts5B8i/f/8Hv3jpWDJOADz++KP77t/z0suvVRnKxsfZ2z40zzU5iTtTh74yOBuP3z+FsF5D0NxcWSuD/fkCKLxnELbjVs7en37qiUuXLh879sri4tKly5d/8tP/ScZjYwIwoZ9nACRooaZkE+8kbVIfcw1rCLy8r5MgHJ07tXj+RBJZPGiQEIBbWQJnmmIt0poT268a7nto39y63mCYPf7w/Q88cP/x46//4D9/RPJrX/uNi59d+c5ffW8wHDaTNkxvnHPjJZ+MleYsGvXC2R2A5GHnyis/TRfOeSo0mdgSktJqm7gtUR8YFaeNNgloKY2mtyUkCKL169eFgk8//ezVC5888sj+Z59+/MCBR65cubp7+6ZL25Y3bNhw+fJVV9+hdOnyO/8w+vQ4XeaFnAQJNa2ND889/ecadnMz0O6UDOKGykljAcwDezo/4EJk3FTLltYvFfcNDDqRncQAR5DD4fDI0Rfffe/04cOHdt1zz113bbrZT43RZ555+vLlKzdHgY9xbnQz61+CTX1FIQk14czWstJQhmSrHGqwlpoXf1WATB7bkv3ZV1ZSq01/JyKcn7KtoNal8Xg8Go9FZPPmzb/3u1+31hpjsizLs7ozM90/fuHrK8sr//ofL6mv9HTFv0J3ym9KztvqmHMtPhaUEy41uwg3XTFRh10bsevudG0jc4JMLCGClTEX+qOjR1/80rPPbNsyv36umzODHITHY/vqq2/te/DejfN3OudWG2tdz6s4WW21jZhF/MXcKrmb65HLy00ZXHor3Mw9DDTEkbN68ebw0xNvvvDCnzz4wF4ThFX6n+DVq9fOnXt/bm79aDR0pHPWNDeedb6oOetijPOkQd6GSgiQOkmsaosKgUuhakRvTafBDD98o/X3b3QHozTjysm3T548eUqLOC1XXTpnjZrT2VkAYW++LUYig6wNDZiNANdkciwRaiASShSLAiZiNhSf6qy5AAc4h6NnQ/2hxkhad9+b3bjM8ciLrBssI3Vy9krwykfxtX6YWJDWOYcyG+xLP0OWU6lkuLh86u9GF+4BaEc3k8WPUPs3D0yttenC4PJ/ZVeuSxglN87b0cJqS5DZOzaXRewiGWkEqghCY9JBvOchbbWHp45r3CnrNeIzVuvEUgi1DqQXUJJemrGuNRLIab1oABFnE5BwFnBFHSbHUFE36nceOezGo9HZX2ncdumQJFzm6xFBE3emvGJ7lRUU55BKa3TterDnscHFz5JxljpNraZWUquJk9Rq6iRz4iiOPoGXKvfqpUnLYIAs9N5ZuhQkaD29Lv84q51uvPvB/tvHoKBNQJeP9HWszkqsJhIkIeKS8fiTD9p7D7jxkLUllMmxogTKZiGCRRDsJ2YJj0HkfsaVi5lMNECVybC990By4TyTkYjUILvqo/7Nfk6RAJ2VuD06d0p7M+GmbW48gmgx54KXFUnG0vv486zg3Fszixu9wL1aT6n9Km48CjdtM72Z0funNO6wwfYm+w20CV3+E0HnSEC0f/Ll9r6DYgJnLUiymD+LFUyAd7GiUgBkdRLVeuvz5bKLq7RWTNDed7D/9ssQJYnCb9DXnEq2Ju5M+/Wjqh2h7FJxErXs0g1R0957YHz+XQkjAM2agN/c8rmkm+RE7cIvJwhHg6mnnk8ufJB8el7jDrKUPnByMnTWCX6aJ9v8qTFLtTs9OnPS9hd7T3zZDVYaZYumSEncgpCz4YQ4ifj59N1gpffEl+3K4ujMSe1OM0v9tLbKRP8AUJTOy6cK0E8wSKRRogWYpdqb7r/xC5LdJ55zw36OdJXuskByolaSCRXydL2wjEr180c5DvvdJ54j2T/xC+1NMUsbeCMYJNJPmxkYwsTtqQr+HHFwe7Zlnf1sUUsxl5pCStRKPjwTzm+Jdz+YXPiAWSJhRLrJEEPWin84wQOkMImc6ydDiPaeep6jQf/1F6XTK4lnJWUh+YVt6ZZ17tOb6leOZWb9XVUjjSNe/9YygC98d0pVa2+U67eqqHH95fi+h1vb7x3876vpxY+1FcMEfs5HVgeEdFyjdwsUgc3ceBRt2tp+6Inxh6dHZ05qb4rW0rmqSSsv9zrnXvvWMoDHv9vT2tOUvRJF6CJ0Rd1tTfNzdNDe9Ojsyez6pe7+Q3bLPcP33rTLixq1EISNVrDcJLMUAIPAN45cpsxSl4zN1Exv/yEzNdN/4+fZ9cvam6bNsJquAkaL0pGRVR1bBCUv7/qeTDhxSIiQtJl2enZxYelnP4j37OsdfC67cXn80Vm7eB2kBCGNEVERcaNB+8EvABi881rORPJyvMtSiJiZ9e3te4K5jeNPPuif+DlUtVvo/QQtolfRbPgpgGBQpo7pzdkTHarmqTK9QbrUSRCI6PD026MPT7e239d56CCzNL16Mbt2yfWXXDIkxC0t6PQ6AHZpIb9TwkinZoM75sMNmyQIk0sXBu+e4Hik7Q5JlyYiE14VXrfKREtggQtBE+6KWrXU7KXR7FE9idZCnLa7dHZ05u3R+6fCO+aDjZvjvQeqZg9783p41zYAnYcPmZn1ErUkjGitXVoYnXsnvX6ZNtVWW9td2oylua4yJEpFT0qY85PBtwhoym6XovNLJnehWK1NAZG4IyLZ9Svp5U/EBBJ3THdKOz1mWb5Nbjhglrr+ih0su9EANpMg0igiIzhLm67l7YqXsprGbXOjNea5otfOoaBuhevLG560UicvBwCbQUSCAGEoALM0u3GVN666pYVo88685Uyn1wkAYzRqES0haW1RwRbfy4kgTwyw7FCqsz6Oqx0xAz8YFYUR7N3qjn2zrw2tAwV/8M/tlz+MuhFzkGCtWZJzGFaOwxhRg6ilnR5ARC0Jo7y3yWXZhHcga7+uykEiT+5I/vZrQ2luuyMe2Obe+1hFSAev7dITgHM4dl6HQHRrIoOmYZQA4HmvovGDYkxy4RwgYgxtVvfLTKqEjzoyEcn7DuTNj/XN8+pcIySU6bn5qjMuP2kkD1HhFwTo8uQbwDIpJ34Kxm+2KutiIkgzAAiDqruREy3JlUGyvFeKDolchf3ASEHbQPq63Sav/xYtH5Z1c07hiYtYkmTVsprXuyY9BaQxKQlDADndWIv6rSZ+RZffRBo9P7TNYWXH1gRP9TvjypyVp+0lLqNMkJa9wlVasGjiLd7gKr2TiZ2uwk56eRXxinwVVrAsfIFr9syhAQFstiazeEC+r7KaxNMLpFdtZ+nbV73do5ONHDH9wFBqHfLKNxMlDp0INZrNIFV0SC/2XSN8a0SRjez5Wsd11DkZZHmdK1WlyZtJHfnVY/8fd7qHay47bycAAAAASUVORK5CYII=">Dial <span class="amp">&amp;</span> Hold</h1><span class="hudsys">BALLISTIC TELEMETRY <i class="blink"></i></span></div>
-<div class="rigbar"><select id="pSel" aria-label="Rifle"></select><button class="btn pri" id="pNew">+ Rifle</button><button class="btn" id="pManage">Edit</button></div>
+<div class="hudtop"><h1><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="var(--bg)"/><path fill="var(--acc)" d="M99.22000000000001 660.0V357.6H339.04Q356.26 357.6 370.33 366.0Q384.4 374.40000000000003 393.01 388.47Q401.62 402.54 401.62 419.76V597.84Q401.62 614.64 393.01 628.9200000000001Q384.4 643.2 370.33 651.6Q356.26 660.0 339.04 660.0ZM163.9 594.48H335.68Q335.68 594.48 335.68 594.48Q335.68 594.48 335.68 594.48V423.12Q335.68 423.12 335.68 423.12Q335.68 423.12 335.68 423.12H163.9Q163.9 423.12 163.9 423.12Q163.9 423.12 163.9 423.12V594.48Q163.9 594.48 163.9 594.48Q163.9 594.48 163.9 594.48Z"/><path fill="var(--blue)" d="M619.23 660.0V357.6H684.3299999999999V476.04H862.8299999999999V357.6H927.93V660.0H862.8299999999999V541.56H684.3299999999999V660.0Z"/><g stroke="var(--ink)" stroke-width="30" stroke-linecap="round" fill="none"><circle cx="512" cy="512" r="62"/><path d="M512 400V470M512 554V624M400 512H470M554 512H624"/></g></svg>Dial <span class="amp">&amp;</span> Hold</h1><button class="gear" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div class="rigbar"><select id="pSel" aria-label="Rifle"></select><button class="qh" data-help="rifle" aria-label="Help: rifle picker">?</button></div>
 <div class="sub" id="rigSub"></div>
 <div class="hudstrip" id="hudStrip"></div>
-<div class="hudbar"><button class="btn pri rmb" id="rmBtn">◎ RANGE MODE</button><button class="btn tg" data-ui="night">☾ NIGHT</button></div>
+<div class="hudbar"><button class="btn pri rmb" id="rmBtn">◎ RANGE MODE</button><button class="qh" data-help="range" aria-label="Help: Range Mode">?</button></div>
 <div id="syncBanner" class="panel" hidden><div id="syncBannerText"></div>
 <div class="row"><button class="btn pri" id="syncBannerPush">Use this device's data</button><button class="btn" id="syncBannerLater">Not now</button></div></div>
+
+
+<datalist id="cartList"></datalist>
+
+</div>
+<div id="tab-dope">
+<div class="noprint">
+
+
+
+
+<div class="loadsblk"><div class="lbhead"><span class="lbt">LOADS <button class="qh" data-help="loads" aria-label="Help: loads">?</button></span><span class="lbbtns"><button class="btn sm" id="viewBtn">Show all cards</button></span></div>
+<div class="chipwrap" id="chipWrap"><div class="chips" id="chips"></div><button class="chiparr l" type="button" aria-label="Scroll loads left" tabindex="-1">‹</button><button class="chiparr r" type="button" aria-label="Scroll loads right" tabindex="-1">›</button></div></div>
+
+
+
+
+
+
+
+
+</div>
+<div id="cards"></div>
+
+</div>
+</div>
+
+<div id="setSheet" class="sheet" hidden role="dialog" aria-label="Settings">
+<div class="shhead"><b>SETTINGS</b><button class="btn pri sm" id="setDone">Done</button></div>
+<div class="shrig"><label for="setPSel">EDITING RIFLE</label><select id="setPSel" aria-label="Rifle you are editing"></select></div>
+<div class="shbody">
+<section class="shsec"><div class="shk">THEME <button class="qh" data-help="theme" aria-label="Help: theme">?</button></div><div class="themes" id="themeRow"></div><div class="note" style="margin:8px 2px 0">The app icon matches your theme. The home-screen icon is saved when you add the app, so re-add it after switching if you want that icon there too (download a backup first).</div></section>
+<section class="shsec" id="shRifle"><div class="shk">RIFLE <button class="qh" data-help="setRifle" aria-label="Help: rifle">?</button></div><div class="tipbox" data-tip="setRifle" hidden></div>
+<div class="row" style="margin:0 0 8px"><button class="btn pri" id="pNew">+ New rifle</button><button class="btn" id="pManage">Edit name, cartridge, barrel</button></div>
+
 <div id="nPanel" class="panel" hidden>
 <h3>Add a new rifle</h3>
 <div class="grid">
@@ -839,6 +1043,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <label id="n_otherWrap" style="grid-column:1/-1" hidden>Cartridge name<input id="n_cartridge" type="text" placeholder="e.g. .280 Ackley Improved"></label>
 <label>Rifle make/model<input id="n_rifle" type="text"></label>
 <label>Scope<input id="n_scope" type="text"></label>
+<label style="grid-column:1/-1">Scope click value <span class="req">required</span><select id="n_click"><option value="0.25">1/4 MOA per click</option><option value="0.125">1/8 MOA per click</option><option value="0.1">0.1 MIL per click</option></select></label>
+<div class="note" style="grid-column:1/-1;margin:-4px 0 0">It's printed on the turret cap or in the scope manual. MRAD scopes are 0.1 MIL.</div>
 <label style="grid-column:1/-1">Starting loads<select id="n_start"><option value="preset">Common loads for this cartridge (if available)</option><option value="copy">Copy loads from the current rifle</option><option value="blank">Start blank</option></select></label>
 </div>
 <div id="n_err" class="errmsg" hidden></div>
@@ -855,50 +1061,54 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <label>Barrel length<input id="p_barrel" type="text"></label>
 <label>Twist<input id="p_twist" type="text"></label>
 </div>
+<div id="p_cartNote" class="errmsg" hidden></div>
 <div class="row"><button class="btn" id="pDup">Duplicate rifle</button><button class="btn del" id="pDel">Delete rifle</button></div>
-<h3>Sync across devices</h3>
-<div class="syncbox"><div id="syncStatus" class="note" style="margin:0">Checking sync…</div>
-<div class="row" id="syncBtns" hidden><button class="btn pri" id="syncPush">Use this device's data on all devices</button><button class="btn" id="syncPull">Reload from my other devices</button></div></div>
-<h3>Backup file</h3>
-<div class="note" style="padding:0 2px">Download a backup file of every rifle and its DOPE loads. Import it into the other copy (offline file ↔ Claude) to move your data across. Importing merges: matching items are updated and nothing else is removed.</div>
-<div class="row"><button class="btn dl" id="pBackup">Download backup</button><label class="btn" style="display:inline-flex;flex-direction:row;color:var(--ink);font-size:13px;cursor:pointer">Import backup<input id="pImport" type="file" accept=".json,application/json" hidden></label></div>
+
 <div class="row"><button class="btn" id="pClose">Done</button></div>
 </div>
-<datalist id="cartList"></datalist>
-<details id="envBox" class="sec"><summary><span class="si">⚙</span><span class="st"><b id="rfTitle">RIFLE</b><small id="hEnv">Optic, sight height, clicks</small></span><span class="code">RIF-01</span><span class="tog" aria-hidden="true"></span></summary>
+<details id="envBox" class="sec" open><summary><span class="si">⚙</span><span class="st"><b id="rfTitle">RIFLE</b><small id="hEnv">Optic, sight height, clicks</small></span><span class="code">RIF-01</span><span class="tog" aria-hidden="true"></span></summary>
 <div class="grid">
 <label style="grid-column:1/-1">Rifle name<input id="rf_name" type="text" autocomplete="off"></label>
 <label style="grid-column:1/-1">Optic<input id="rf_scope" type="text" autocomplete="off" placeholder="e.g. Vortex Crossfire HD 4-12x44"></label>
 <label>Sight height (in)<input id="sh" type="number" step="0.05" inputmode="decimal"></label>
 <label>Click value<select id="click"><option value="0.25">1/4 MOA</option><option value="0.125">1/8 MOA</option><option value="0.1">0.1 MIL</option></select></label>
+<label style="grid-column:1/-1">Zero load (always hits center)<select id="zeroLoad"></select></label>
+<label>Zero distance (yd)<input id="zero" type="number" step="25" inputmode="numeric"></label>
+<div class="note" style="grid-column:1/-1;margin:0">Your other loads are measured against the zero load.</div>
 </div></details>
+</section>
+<section class="shsec" id="shLoads"><div class="shk">LOADS <span class="shfor" id="loadsFor"></span> <button class="qh" data-help="setLoads" aria-label="Help: loads">?</button></div><div class="tipbox" data-tip="setLoads" hidden></div>
+<div class="row" style="margin:0 0 8px"><button class="btn pri" id="addBtn">+ Add load</button></div>
+<div id="fPanel" class="panel" hidden>
+<h3>Add a load</h3>
+<div class="seg2"><button class="btn sm on" data-ft="fac">Factory ammo</button><button class="btn sm" data-ft="cus">Custom / handload</button></div>
+<div id="fFac">
+<div class="grid" style="margin-top:8px"><label>Cartridge<select id="f_cart"></select></label><label>Search<input id="f_q" type="search" placeholder="Brand or bullet" autocomplete="off"></label></div>
+<div id="f_list" class="flist"></div>
+<div id="f_adj" class="fadj" hidden>
+<div id="f_sum" class="note" style="margin:0 0 8px"></div>
+<div class="grid" style="padding:0"><label>Your barrel (in)<input id="f_barrel" type="number" step="0.5" inputmode="decimal" placeholder="e.g. 22"></label><label>fps per inch<input id="f_per" type="number" step="5" inputmode="numeric"></label></div>
+<div id="f_mv" class="fmv"></div>
+<div class="note" style="margin:6px 0 0">Box velocities come from a test barrel, so yours will differ. This gets you close; a chronograph or a long-range drop check makes it exact.</div>
+<div class="row"><button class="btn pri" id="f_add">Add to this rifle</button></div>
+</div></div>
+<div id="fCus" hidden><div class="note" style="margin:8px 0">Start a blank load and enter your own bullet weight, BC and muzzle velocity in Load Data.</div><div class="row"><button class="btn pri" id="f_custom">Create custom load</button></div></div>
+<div class="row"><button class="btn" id="fClose">Cancel</button></div>
 </div>
-<div id="tab-dope">
-<div class="noprint">
-
-
-
-
-<div class="loadsblk"><div class="lbhead"><span class="lbt">LOADS</span><span class="lbbtns"><button class="btn sm" id="viewBtn">Show all cards</button><button class="btn pri sm" id="addBtn">+ Add load</button></span></div>
-<div class="chips" id="chips"></div></div>
-
-
-
+<label style="margin-bottom:8px">Edit load<select id="setLoadSel"></select></label>
 <details id="loadBox" class="sec"><summary><span class="si">✎</span><span class="st"><b>LOAD DATA</b><small id="hLoad">Velocity, zero check, BC, powder</small></span><span class="code">LOAD-03</span><span class="tog" aria-hidden="true"></span></summary>
 <div class="secbody ld">
-<div class="subh"><span>01</span>MUZZLE VELOCITY</div>
+<div id="ld_kind" class="kindbar"></div>
+<div class="subh"><span>01</span>MUZZLE VELOCITY <button class="qh" data-help="mv" aria-label="Help: muzzle velocity">?</button></div>
 <div class="mvbar">
 <div class="mvlbl"><span id="mv_name"></span></div>
 <div class="mvrow"><button class="btn step" id="mv_dn">−10</button><input id="mv_q" type="number" step="10" inputmode="numeric"><span class="unit">fps</span><button class="btn step" id="mv_up">+10</button></div>
 </div>
 <label class="chk"><input type="checkbox" id="l_mvChrono"> MV measured with my chronograph</label>
-<div class="subh"><span>02</span>ZERO CHECK</div>
+<div class="subh"><span>02</span>WHERE IT HITS VS. YOUR ZERO <button class="qh" data-help="zc" aria-label="Help: where it hits">?</button></div>
 <div class="zcwrap">
-<div class="grid" style="padding:0;margin-bottom:8px">
-<label>Zero distance (yd)<input id="zero" type="number" step="25" inputmode="numeric"></label>
-<label>Rifle zeroed with<select id="zeroLoad"></select></label>
-</div>
 <div class="note" id="zcHelp" style="margin:0 0 8px"></div>
+<div class="row" style="margin:0 0 8px"><button class="btn" id="siFromZc">⊕ Use the sight-in grid</button></div><div class="note" id="siLast" style="margin:0 0 8px" hidden></div>
 <div class="grid" style="padding:0">
 <label>Distance shot (yd)<input id="zc_dist" type="number" step="25" inputmode="numeric"></label>
 <label>Measured in<select id="zc_unit"><option value="in">Inches</option><option value="moa">MOA</option></select></label>
@@ -908,30 +1118,42 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <div id="zcOut" class="zcout"></div>
 <div class="row" style="margin:8px 0 0"><button class="btn" id="zcClear">Clear zero check</button></div>
 </div>
-<div class="subh"><span>03</span>BULLET &amp; BALLISTICS</div>
+<div class="subh"><span>03</span>BULLET &amp; BALLISTICS <button class="qh" data-help="bc" aria-label="Help: bullet and ballistics">?</button></div>
 <div class="grid">
 <label style="grid-column:1/-1">Name<input id="l_name" type="text"></label>
-<label>Bullet weight (gr)<input id="l_weight" type="number"></label>
-<label>BC<input id="l_bc" type="number" step="0.001"></label>
+<label>Bullet weight (gr)<input id="l_weight" type="number" inputmode="numeric"></label>
+<label>BC<input id="l_bc" type="number" step="0.001" inputmode="decimal"></label>
 <label>Drag model<select id="l_bcType"><option>G1</option><option>G7</option></select></label>
-<label>Min expansion velocity (fps)<input id="l_expMin" type="number" step="50" placeholder="e.g. 1800"></label>
+<label>Min expansion velocity (fps)<input id="l_expMin" type="number" step="50" inputmode="numeric" placeholder="e.g. 1800"></label>
 <div id="bcWarn" class="errmsg" style="grid-column:1/-1" hidden></div>
-<label hidden>Muzzle velocity (fps)<input id="l_mv" type="number" step="10"></label>
+<label hidden>Muzzle velocity (fps)<input id="l_mv" type="number" step="10" inputmode="numeric"></label>
 </div>
-<div class="subh"><span>04</span>COMPONENTS</div>
+<div class="subh"><span>04</span>COMPONENTS <button class="qh" data-help="comp" aria-label="Help: components">?</button></div>
 <div class="grid">
 <label>Powder<input id="l_powder" type="text"></label>
 <label>Charge (gr)<input id="l_charge" type="text" placeholder="from your manual"></label>
 <label>Case / primer / COAL<input id="l_notes" type="text"></label>
 </div>
-<div class="row ldact"><button class="btn" id="dupBtn">Duplicate load</button><button class="btn del" id="delBtn">Delete load</button></div>
+<div class="row ldact"><button class="btn" id="dupBtn">Duplicate as custom</button><button class="btn del" id="delBtn">Delete load</button></div>
 </div></details>
-
-
-
-</div>
-<div id="cards"></div>
-<details id="expBox" class="sec noprint"><summary><span class="si">⇩</span><span class="st"><b>EXPORT &amp; PRINT</b><small id="hExp">PDF or image · 3×5 card or full page</small></span><span class="code">OUT-04</span><span class="tog" aria-hidden="true"></span></summary>
+</section>
+<section class="shsec" id="shSight"><div class="shk">SIGHT-IN GRID <button class="qh" data-help="sight" aria-label="Help: sight-in grid">?</button></div><div class="tipbox" data-tip="sight" hidden></div><div id="si" class="si">
+<label>Load<select id="siLoad"></select></label>
+ <div class="simode" id="siMode"></div>
+ <div class="sibar"><span class="rml">TARGET DISTANCE · YD</span><div class="rmstep sm"><button data-sd="-25">−</button><input id="siDist" type="number" inputmode="numeric" aria-label="Target distance in yards"><button data-sd="25">+</button></div></div>
+ <div class="sigrid"><svg id="siSvg" viewBox="-6.6 -6.6 13.2 13.2" role="img" aria-label="12 by 12 inch sight-in grid"></svg></div>
+ <div class="sitools"><button class="btn" id="siUndo">Remove last</button><button class="btn" id="siDel">Delete selected</button><button class="btn" id="siClear">Clear all</button></div>
+ <div id="siOut" class="siout" aria-live="polite"></div>
+ <button class="btn pri sicf" id="siConfirm">Confirm scope adjustment</button>
+ <div class="note" style="margin:8px 0 0">Tap where each bullet hit. Press and drag a hit to move it (the last hit you touched is the selected one). The center cross is where you aimed; each square is 1 inch.</div>
+</div></section>
+<section class="shsec" id="shDisp"><div class="shk">DISPLAY <button class="qh" data-help="display" aria-label="Help: display">?</button></div><div class="panel" style="margin:0">
+<div class="dsrow"><span>Night mode (red)</span><button class="btn tg" data-ui="night">☾ NIGHT</button></div>
+<div class="dsrow"><span>Chart &amp; table out to</span><div class="dstep"><button class="btn" data-maxr="-100" aria-label="Shorter">−</button><b id="dsMax"></b><button class="btn" data-maxr="100" aria-label="Longer">+</button></div></div>
+<div class="dsrow"><span>Welcome tour</span><button class="btn" id="tipsReset">Show again</button></div>
+<div class="dsk">DOPE TABLE COLUMNS</div><div class="dscols" id="dsCols"></div>
+</div></section>
+<section class="shsec" id="shExp"><div class="shk">EXPORT &amp; PRINT <button class="qh" data-help="export" aria-label="Help: export &amp; print">?</button></div><div class="tipbox" data-tip="export" hidden></div><details id="expBox" class="sec noprint"><summary><span class="si">⇩</span><span class="st"><b>EXPORT &amp; PRINT</b><small id="hExp">PDF or image · 3×5 card or full page</small></span><span class="code">OUT-04</span><span class="tog" aria-hidden="true"></span></summary>
 <div class="secbody">
 <div class="row pdfrow">
 <label style="flex:1;min-width:150px">Format<select id="fmt"><option value="full">Full-page table (Letter)</option><option value="card">3×5 index card</option></select></label>
@@ -942,11 +1164,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <div class="note" id="dlNote"></div>
 <div class="row"><button class="btn" id="copyBtn">Copy card as text</button></div>
 <div class="note" style="margin-top:8px">MVs are starting estimates. Enter your chronographed average and true the card at distance. Cards show what to dial with no wind; use the shot solver for wind. Amber column = dial; red ft-lb = below your energy minimum; red FPS = below the load’s expansion minimum (or 1,340 fps transonic if none is set).</div>
-</div></details>
-</div>
-</div>
+</div></details></section>
+<section class="shsec" id="shData"><div class="shk">SYNC &amp; BACKUP <button class="qh" data-help="data" aria-label="Help: sync &amp; backup">?</button></div><div class="tipbox" data-tip="data" hidden></div><div class="panel" style="margin:0"><h3>Sync across devices</h3>
+<div class="syncbox" id="syncBox"><div id="syncStatus" class="note" style="margin:0">Checking sync…</div>
+<div id="sbAuth" hidden><div class="grid" style="padding:0;margin-top:8px"><label style="grid-column:1/-1">Email<input id="sbEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label><label style="grid-column:1/-1">Password<input id="sbPw" type="password" autocomplete="current-password" minlength="6"></label></div>
+<div id="sbMsg" class="note" style="margin:6px 0 0" hidden></div>
+<div class="row"><button class="btn pri" id="sbIn">Sign in</button><button class="btn" id="sbUp">Create account</button></div></div>
+<div id="sbAcct" class="row" hidden><span class="note" style="margin:0;flex:1" id="sbWho"></span><button class="btn" id="sbOut">Sign out</button></div>
+<div class="row" id="syncBtns" hidden><button class="btn pri" id="syncPush">Use this device's data on all devices</button><button class="btn" id="syncPull">Reload from my other devices</button></div></div>
+<h3>Backup file</h3>
+<div class="note" style="padding:0 2px">Download a backup file of every rifle and its DOPE loads. Import it on another device to move your data across. Importing merges: matching items are updated and nothing else is removed.</div>
+<div class="row"><button class="btn dl" id="pBackup">Download backup</button><label class="btn" style="display:inline-flex;flex-direction:row;color:var(--ink);font-size:13px;cursor:pointer">Import backup<input id="pImport" type="file" accept=".json,application/json" hidden></label></div></div></section>
+</div></div>
+
 <div id="rm" class="rm" hidden>
- <div class="rmtop"><select id="rmRifle" aria-label="Rifle"></select><button class="btn tg" data-ui="night" data-short="1" aria-label="Switch to night mode">☾</button><button class="btn bench" id="rmClose">BENCH MODE</button></div>
+ <div class="rmtop"><select id="rmRifle" aria-label="Rifle"></select><button class="btn tg" data-ui="night" data-short="1" aria-label="Switch to night mode">☾</button><button class="btn bench" id="rmClose">BENCH MODE</button><button class="qh" data-help="range" aria-label="Help: Range Mode">?</button></div>
  <select id="rmLoad" class="rmload" aria-label="Load"></select>
  <div id="rmOut"></div>
  <div class="rmctl">
@@ -958,6 +1190,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
  </div>
 </div>
 <div class="toast" id="toast"></div>
+<div id="helpOv" class="helpov" hidden><div id="helpCard" class="helpcard" role="dialog" aria-label="Help"></div></div>
 <script>
 // Point-mass ballistic solver (G1 / G7), SI internally.
 const G1 = [[0,.2629],[.05,.2558],[.1,.2487],[.15,.2413],[.2,.2344],[.25,.2278],[.3,.2214],[.35,.2155],[.4,.2104],[.45,.2061],[.5,.2032],[.55,.2020],[.6,.2034],[.7,.2165],[.725,.2230],[.75,.2313],[.775,.2417],[.8,.2546],[.825,.2706],[.85,.2901],[.875,.3136],[.9,.3415],[.925,.3734],[.95,.4084],[.975,.4448],[1,.4805],[1.025,.5136],[1.05,.5427],[1.075,.5677],[1.1,.5883],[1.125,.6053],[1.15,.6191],[1.2,.6393],[1.25,.6518],[1.3,.6589],[1.35,.6621],[1.4,.6625],[1.45,.6607],[1.5,.6573],[1.55,.6528],[1.6,.6474],[1.65,.6413],[1.7,.6347],[1.75,.6280],[1.8,.6210],[1.85,.6141],[1.9,.6072],[1.95,.6003],[2,.5934],[2.05,.5867],[2.1,.5804],[2.15,.5743],[2.2,.5685],[2.25,.5630],[2.3,.5577],[2.35,.5527],[2.4,.5481],[2.45,.5438],[2.5,.5397],[2.6,.5325],[2.7,.5264],[2.8,.5211],[2.9,.5168],[3,.5133],[3.5,.5000],[4,.4900]];
@@ -1198,10 +1431,14 @@ const PRESETS={
  '.270 Winchester':{dia:'0.277',loads:[PL('130 Nosler AccuBond',130,.435,'G1',3060),PL('145 Hornady ELD-X',145,.536,'G1',2970)]},
  '7mm Remington Magnum':{dia:'0.284',loads:[PL('162 Hornady ELD-X',162,.315,'G7',2940),PL('175 Hornady ELD-X',175,.689,'G1',2860)]},
  '.300 Winchester Magnum':{dia:'0.308',loads:[PL('178 Hornady ELD-X',178,.278,'G7',2960),PL('200 Hornady ELD-X',200,.317,'G7',2850)]},
+ '7mm PRC':{dia:'0.284',loads:null},
+ '.243 Winchester':{dia:'0.243',loads:null},
  '.223 Remington / 5.56':{dia:'0.224',loads:[PL('55 Hornady V-Max',55,.255,'G1',3240),PL('77 Sierra MatchKing',77,.372,'G1',2700)]}
 };
 
 
+// Factory ammo library: published bullet weight, BC and box velocity (test barrel tb, inches)
+const FACTORY=[{"id":"h-3006-178eldx","cart":".30-06 Springfield","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"178 Hornady ELD-X","weight":178,"bc":0.278,"bcType":"G7","mv":2750,"tb":24},{"id":"h-3006-168eldm","cart":".30-06 Springfield","brand":"Hornady","line":"Vintage Match","bullet":"ELD Match","name":"168 Hornady ELD Match","weight":168,"bc":0.263,"bcType":"G7","mv":2710,"tb":24},{"id":"f-3006-175ta","cart":".30-06 Springfield","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"175 Federal Terminal Ascent","weight":175,"bc":0.258,"bcType":"G7","mv":2730,"tb":24},{"id":"h-308-178eldx","cart":".308 Winchester","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"178 Hornady ELD-X","weight":178,"bc":0.278,"bcType":"G7","mv":2600,"tb":24},{"id":"h-308-168eldm","cart":".308 Winchester","brand":"Hornady","line":"Match","bullet":"ELD Match","name":"168 Hornady ELD Match","weight":168,"bc":0.263,"bcType":"G7","mv":2700,"tb":24},{"id":"h-308-168eldm-sf","cart":".308 Winchester","brand":"Hornady","line":"Superformance Match","bullet":"ELD Match","name":"168 Hornady ELD Match Superformance","weight":168,"bc":0.263,"bcType":"G7","mv":2840,"tb":24},{"id":"f-308-175ta","cart":".308 Winchester","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"175 Federal Terminal Ascent","weight":175,"bc":0.258,"bcType":"G7","mv":2600,"tb":24},{"id":"h-65cm-143eldx","cart":"6.5 Creedmoor","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"143 Hornady ELD-X","weight":143,"bc":0.315,"bcType":"G7","mv":2700,"tb":24},{"id":"h-65cm-140eldm","cart":"6.5 Creedmoor","brand":"Hornady","line":"Match","bullet":"ELD Match","name":"140 Hornady ELD Match","weight":140,"bc":0.326,"bcType":"G7","mv":2710,"tb":24},{"id":"h-65cm-147eldm","cart":"6.5 Creedmoor","brand":"Hornady","line":"Match","bullet":"ELD Match","name":"147 Hornady ELD Match","weight":147,"bc":0.351,"bcType":"G7","mv":2695,"tb":24},{"id":"f-65cm-130ta","cart":"6.5 Creedmoor","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"130 Federal Terminal Ascent","weight":130,"bc":0.263,"bcType":"G7","mv":2800,"tb":24},{"id":"h-65prc-143eldx","cart":"6.5 PRC","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"143 Hornady ELD-X","weight":143,"bc":0.315,"bcType":"G7","mv":2960,"tb":24},{"id":"h-65prc-147eldm","cart":"6.5 PRC","brand":"Hornady","line":"Match","bullet":"ELD Match","name":"147 Hornady ELD Match","weight":147,"bc":0.351,"bcType":"G7","mv":2910,"tb":24},{"id":"f-65prc-130ta","cart":"6.5 PRC","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"130 Federal Terminal Ascent","weight":130,"bc":0.263,"bcType":"G7","mv":3000,"tb":24},{"id":"h-270-145eldx","cart":".270 Winchester","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"145 Hornady ELD-X","weight":145,"bc":0.27,"bcType":"G7","mv":2970,"tb":24},{"id":"f-270-136ta","cart":".270 Winchester","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"136 Federal Terminal Ascent","weight":136,"bc":0.247,"bcType":"G7","mv":3000,"tb":24},{"id":"h-7rm-162eldx","cart":"7mm Remington Magnum","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"162 Hornady ELD-X","weight":162,"bc":0.631,"bcType":"G1","mv":2940,"tb":24},{"id":"f-7rm-155ta","cart":"7mm Remington Magnum","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"155 Federal Terminal Ascent","weight":155,"bc":0.3,"bcType":"G7","mv":3000,"tb":24},{"id":"h-7prc-175eldx","cart":"7mm PRC","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"175 Hornady ELD-X","weight":175,"bc":0.347,"bcType":"G7","mv":3000,"tb":24},{"id":"h-300wm-200eldx","cart":".300 Winchester Magnum","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"200 Hornady ELD-X","weight":200,"bc":0.301,"bcType":"G7","mv":2850,"tb":24},{"id":"h-300wm-178eldx","cart":".300 Winchester Magnum","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"178 Hornady ELD-X","weight":178,"bc":0.278,"bcType":"G7","mv":2960,"tb":24},{"id":"f-300wm-200ta","cart":".300 Winchester Magnum","brand":"Federal","line":"Terminal Ascent","bullet":"Terminal Ascent","name":"200 Federal Terminal Ascent","weight":200,"bc":0.608,"bcType":"G1","mv":2810,"tb":24},{"id":"h-243-90eldx","cart":".243 Winchester","brand":"Hornady","line":"Precision Hunter","bullet":"ELD-X","name":"90 Hornady ELD-X","weight":90,"bc":0.206,"bcType":"G7","mv":3150,"tb":24},{"id":"h-223-73eldm","cart":".223 Remington / 5.56","brand":"Hornady","line":"Match","bullet":"ELD Match","name":"73 Hornady ELD Match","weight":73,"bc":0.2,"bcType":"G7","mv":2790,"tb":24}];
 function guessExp(name){const n=String(name||'').toLowerCase();
   if(/long range|ablr/.test(n)&&/accubond|ablr/.test(n))return 1300;
   if(/eld-?x/.test(n))return 1600;
@@ -1219,7 +1456,7 @@ const CART_ALIAS={'6.5 cm':'6.5 creedmoor','6.5cm':'6.5 creedmoor','6.5 creed':'
  '308':'.308 winchester','.308':'.308 winchester','308 win':'.308 winchester','.308 win':'.308 winchester','308 winchester':'.308 winchester',
  '223':'.223 remington / 5.56','.223':'.223 remington / 5.56','5.56':'.223 remington / 5.56','5.56 nato':'.223 remington / 5.56','.223 rem':'.223 remington / 5.56','.223 remington':'.223 remington / 5.56',
  '270':'.270 winchester','.270':'.270 winchester','.270 win':'.270 winchester','300 wm':'.300 winchester magnum','.300 win mag':'.300 winchester magnum','300 win mag':'.300 winchester magnum',
- '7mm rem mag':'7mm remington magnum','7mm mag':'7mm remington magnum','7 rem mag':'7mm remington magnum','6.5prc':'6.5 prc'};
+ '7mm rem mag':'7mm remington magnum','7mm mag':'7mm remington magnum','7 rem mag':'7mm remington magnum','6.5prc':'6.5 prc','7 prc':'7mm prc','7prc':'7mm prc','7mm prc':'7mm prc','243':'.243 winchester','.243':'.243 winchester','243 win':'.243 winchester','.243 win':'.243 winchester'};
 const cartKey=c=>{const k=String(c||'').trim().toLowerCase().replace(/\s+/g,' ');return CART_ALIAS[k]||k||'unspecified'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1231,8 +1468,8 @@ function normalize(R){
   const rk={};Object.entries(R.carts).forEach(([k,b])=>{const nk=cartKey(k);if(!rk[nk])rk[nk]=b;else (b.ld||[]).forEach(d=>{if(!rk[nk].ld.some(x=>x.id===d.id))rk[nk].ld.push(d)})});R.carts=rk;
   if(!R.profiles.length)R.profiles.push(newProfile({name:'Rifle 1',cartridge:'.30-06 Springfield'}));
   R.profiles.forEach(p=>{p.env={...DEF_ENV,...(p.env||{})};p.shot={...DEF_SHOT,...(p.shot||{})};p.loads=p.loads||[];
-    if(!p.loads.length)p.loads.push({id:uid('l'),name:'New load',weight:150,bc:.4,bcType:'G1',mv:2800,powder:'',charge:'',notes:''});
-    p.loads.forEach(l=>{if(l.expMin===undefined){const g=guessExp(l.name);if(g){l.expMin=g;l.expAuto=true}}});
+    if(!p.loads.length)p.loads.push({id:uid('l'),name:'New load',weight:'',bc:'',bcType:'G1',mv:'',powder:'',charge:'',notes:''});
+    p.loads.forEach(l=>{if(!l.cart)l.cart=p.cartridge||'';if(l.expMin===undefined){const g=guessExp(l.name);if(g){l.expMin=g;l.expAuto=true}}});
     if(!p.loads.some(l=>l.id===p.sel))p.sel=p.loads[0].id; p.fmt=p.fmt||'full';
     const b=R.carts[cartKey(p.cartridge)]=R.carts[cartKey(p.cartridge)]||{ld:[],ldSel:null}; });
   Object.values(R.carts).forEach(b=>{b.ld=(b.ld||[]).map(normSheet);if(!b.ld.some(d=>d.id===b.ldSel))b.ldSel=(b.ld[0]||{}).id||null});
@@ -1249,7 +1486,7 @@ if(!ROOT||!ROOT.profiles){
     Object.assign(p,{env:old.env,loads:old.loads,sel:old.sel,all:old.all,shot:old.shot,fmt:old.fmt});
     if(!old.gAdded&&!p.loads.some(l=>l.id==='g')){const i=p.loads.findIndex(l=>l.id==='c');p.loads.splice(i<0?p.loads.length:i+1,0,clone(DEF_LOADS.find(l=>l.id==='g')))}
     ld=old.ld||[];
-  } else { p.loads=clone(DEF_LOADS); p.sel='e'; ld=[]; }
+  } else { Object.assign(p,{id:uid('p'),name:'My rifle',cartridge:'',rifle:'',scope:'',barrel:'',twist:''}); p.env.alt=0; p.env.temp=59; p.loads=[]; ld=[]; }
   ROOT={profiles:[p],pid:p.id,tab:(old&&old.tab)||'dope',carts:{[cartKey(p.cartridge)]:{ld,ldSel:(old&&old.ldSel)||'ld1'}}};
 }
 normalize(ROOT);
@@ -1276,13 +1513,53 @@ document.addEventListener('click',e=>{const tr=e.target.closest('table.dope tbod
   ROW_SEL[id]=ROW_SEL[id]===r?null:r;t.querySelectorAll('tbody tr').forEach(x=>x.classList.toggle('sel',Number(x.dataset.r)===ROW_SEL[id]))});
 function colPrefs(){ROOT.ui=ROOT.ui||{};return ROOT.ui.cols=ROOT.ui.cols||{}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const U=colPrefs();U[b.dataset.col]=U[b.dataset.col]===false;render()});
-function badges(L,C){let s='';if(C&&C.bcw)s+='<span class="badge bad" title="BC and drag model don’t match">⚠ BC / G-MODEL</span>';if(!L.mvChrono)s+='<span class="badge est" title="Muzzle velocity is an estimate">MV EST</span>';return s}
+const isFactory=L=>!!(L&&L.factory);
+const kindOf=L=>isFactory(L)?'factory':'custom';
+const FORK_KEYS=['name','weight','bc','bcType','mv','powder','charge'];
+// Editing a factory load never changes it: the first edit saves a custom copy and switches to it.
+function editLoad(k){const L=sel();if(!isFactory(L)||(k&&!FORK_KEYS.includes(k)))return L;
+  const c=clone(L);c.id=uid('l');c.origin={factoryId:L.factory.id,from:L.name};delete c.factory;
+  c.name=L.name+' custom';if(c.powder==='Factory')c.powder='';c.mvChrono=false;
+  S.loads.splice(S.loads.indexOf(L)+1,0,c);S.sel=c.id;S.all=false;
+  if(k!=='name')$('l_name').value=c.name;$('l_powder').value=c.powder||'';$('mv_name').textContent=c.name;$('l_mvChrono').checked=false;
+  kindUI();toast('Saved as a new custom load. The factory load is unchanged.');return c}
+function kindUI(){const L=sel(),el=$('ld_kind');if(!el||!L)return;const f=isFactory(L);
+  el.className='kindbar '+(f?'f':'c');
+  el.innerHTML=f?`<b>FACTORY</b> ${esc(L.notes||'Box data')}<br><span>Changing velocity, BC, weight, name or powder saves a new custom load. This factory load stays as it is.</span>`
+    :`<b>CUSTOM</b> ${L.origin?`Made from ${esc(L.origin.from)}`:'Your own load data'}`}
+
+// ===== Zero load: always center. Turret moves shift every other load's recorded impact =====
+function poiMOA(L){const p=L&&L.poi;if(!p)return null;const d=num(p.dist)||num(S.env.zero)||100,mi=d/100*MOA_IN,k=p.unit==='moa'?mi:1;
+  return {up:num(p.v)*k*(p.vDir==='low'?-1:1)/mi,right:num(p.h)*k*(p.hDir==='left'?-1:1)/mi,d}}
+function poiSetMOA(L,up,right,d,ref){const mi=d/100*MOA_IN,u=up*mi,r=right*mi;
+  L.poi={dist:d,unit:'in',v:+Math.abs(u).toFixed(2),vDir:u<0?'low':'high',h:+Math.abs(r).toFixed(2),hDir:r<0?'left':'right',date:(L.poi&&L.poi.date)||new Date().toLocaleDateString(),ref:ref||''}}
+function turretMoved(up,right,exceptId){let n=0;S.loads.forEach(l=>{if(l.id===exceptId)return;const q=poiMOA(l);if(!q)return;poiSetMOA(l,q.up+up,q.right+right,q.d,curP().zeroLoad);n++});return n}
+function dialStr(up,right){const mil=S.env.units==='mil',click=num(S.env.click)||0.25,f=v=>mil?v*MOA2MIL:v,u=mil?'MIL':'MOA',c=v=>Math.round(Math.abs(f(v))/click);
+  const parts=[];if(c(up))parts.push(`${up>0?'up':'down'} ${Math.abs(f(up)).toFixed(mil?1:2)} ${u} (${c(up)} clicks)`);if(c(right))parts.push(`${right>0?'right':'left'} ${Math.abs(f(right)).toFixed(mil?1:2)} ${u} (${c(right)} clicks)`);
+  return parts.join(' and ')||'no change'}
+function setZeroLoad(id){const P=curP(),old=P.zeroLoad||'';if(id===old)return;const N=S.loads.find(l=>l.id===id);let msg;
+  const m=N?poiMOA(N):null;
+  if(N&&m&&old){
+    S.loads.forEach(l=>{if(l.id===id||l.id===old)return;const q=poiMOA(l);if(q)poiSetMOA(l,q.up-m.up,q.right-m.right,q.d,id)});
+    const oldL=S.loads.find(l=>l.id===old);if(oldL)poiSetMOA(oldL,-m.up,-m.right,m.d,id);
+    delete N.poi;msg=`Zero load is now ${N.name}. Dial ${dialStr(-m.up,-m.right)} so it hits center. Your other loads were updated.`}
+  else{if(N)delete N.poi;msg=N?`Zero load is now ${N.name}. Zero it with the sight-in grid; your other loads update as you dial.`:'Zero load cleared'}
+  P.zeroLoad=id;fillForms();render();save();toast(msg)}
+function poiPic(L){const P=curP(),E=S.env,isZ=P.zeroLoad===L.id,off=isZ?null:offsetFor(L),zd=num(E.zero)||100,mi=zd/100*MOA_IN;
+  let x=0,y=0,txt,cls='';
+  if(isZ){txt=`<b>ZERO LOAD</b> hits center at ${zd} yd`;cls='z'}
+  else if(off){const u=off.upMOA*mi,r=off.rightMOA*mi;x=Math.max(-2.6,Math.min(2.6,r));y=Math.max(-2.6,Math.min(2.6,u));
+    const s=(v,p,n)=>Math.abs(v)<.05?'':`${Math.abs(v).toFixed(1)}″ ${v>0?p:n}`;txt=`Hits <b>${[s(u,'high','low'),s(r,'right','left')].filter(Boolean).join(', ')||'on your zero'}</b> at ${zd} yd${off.stale?' · <span class="w">re-check</span>':''}`}
+  else{txt=P.zeroLoad?'Not checked against your zero yet':'No zero load set';cls='n'}
+  const dot=isZ?`<circle cx="0" cy="0" r=".7" fill="var(--acc)"/>`:off?`<circle cx="${x}" cy="${-y}" r=".7" fill="var(--blue)"/>`:'';
+  return `<div class="poiv ${cls}"><svg viewBox="-3.2 -3.2 6.4 6.4" aria-hidden="true"><rect x="-3" y="-3" width="6" height="6" fill="none" stroke="var(--line)" stroke-width=".12"/><path d="M-3 0H3M0 -3V3" stroke="var(--line)" stroke-width=".1"/><circle cx="0" cy="0" r="1" fill="none" stroke="var(--acc)" stroke-width=".14"/>${dot}</svg><span>${txt}</span></div>`}
+function badges(L,C){let s=`<span class="badge kind ${kindOf(L)}">${kindOf(L).toUpperCase()}</span>`;if(C&&C.bcw)s+='<span class="badge bad" title="BC and drag model don’t match">⚠ BC / G-MODEL</span>';if(!L.mvChrono)s+='<span class="badge est" title="Muzzle velocity is an estimate">MV EST</span>';return s}
 function fillForms(){
   envKeys.forEach(k=>{if($(k))$(k).value=S.env[k]??''});airUI();
   S.env.units=S.env.click==='0.1'?'mil':'moa';if($('rf_name')){$('rf_name').value=curP().name||'';$('rf_scope').value=curP().scope||''}
   const L=sel(); if(!L) return; loadKeys.forEach(k=>$('l_'+k).value=L[k]??'');
   $('mv_q').value=L.mv; $('mv_name').textContent=L.name;
-  $('l_mvChrono').checked=!!L.mvChrono; bcWarnUI();
+  $('l_mvChrono').checked=!!L.mvChrono; bcWarnUI(); kindUI(); if(typeof siLastUI==='function')siLastUI();
   if(typeof fillZC==='function'){fillZero();fillZC()}
 }
 var PRINT_STEP=0;
@@ -1339,17 +1616,17 @@ function cardHTML(L){
     const cls=[r.r===env.zero?'z':'',(ROW_SEL[L.id]===r.r)?'sel':''].join(' ');
     return `<tr class="${cls}" data-r="${r.r}">${cols.map(c=>`<td class="${[c.g||'',c.k||'',c.bold?'b':'',c.red&&c.red(r)?'red':''].join(' ')}">${c.v(r)}</td>`).join('')}</tr>`}).join('');
   const chg=L.charge?` ${esc(L.charge)} gr`:'';
-  return `<div class="card"><h2>${esc(L.name)} ${badges(L,C)}</h2>${C.bcw?`<div class="errmsg" style="margin:6px 0">⚠ ${esc(C.bcw)}</div>`:''}${window.CH_READY?chartHTML(L):''}
+  return `<div class="card"><h2>${esc(L.name)} ${badges(L,C)} <button class="qh" data-help="fire" aria-label="Help: fire solution">?</button></h2>${poiPic(L)}${C.bcw?`<div class="errmsg" style="margin:6px 0">⚠ ${esc(C.bcw)}</div>`:''}${window.CH_READY?chartHTML(L):''}
   <div class="meta"><span>${L.weight} gr · ${L.bcType} ${Number(L.bc).toFixed(3)}</span><span>MV ${L.mv} fps</span>
   <span>${esc(L.powder||'—')}${chg}</span><span>${L.notes?esc(L.notes):'&nbsp;'}</span>
   <span>Zero ${E.zero} yd · SH ${E.sh}″</span><span>${E.alt} ft · ${E.temp}°F</span>${C.limits?`<span class="lim">Limits: ${esc(C.limits)}</span>`:''}${C.zeroNote?`<span class="zc ${C.off?'':'no'}">${esc(C.zeroNote)}</span>`:''}</div>
   ${colt}<div class="tblwrap"><table class="dope n${Math.min(cols.length,10)}" data-load="${L.id}"><thead>${grp}${head}</thead><tbody>${tr}</tbody></table></div>
-  <div class="foot">Clicks at ${mil?click+' MIL':(click===0.25?'1/4':click===0.125?'1/8':click)+' MOA'} · no wind applied (use the shot solver) · no spin drift or angle</div></div>`;
+  <div class="foot"><button class="qh" data-help="table" aria-label="Help: DOPE table">?</button> Clicks at ${mil?click+' MIL':(click===0.25?'1/4':click===0.125?'1/8':click)+' MOA'} · no wind applied (use the shot solver) · no spin drift or angle</div></div>`;
 }
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){
-  $('chips').innerHTML=S.loads.map(l=>`<button class="chip ${l.id===S.sel&&!S.all?'on':''}" data-id="${l.id}">${bcWarn(l)?'<span class="cw">⚠</span> ':''}${esc(l.name)}${l.mvChrono?'':'<span class="ce">est</span>'}</button>`).join('');
-  $('viewBtn').textContent=S.all?'Show selected card':'Show all cards';
+  $('chips').innerHTML=S.loads.map(l=>`<button class="chip ${l.id===S.sel&&!S.all?'on':''}" data-id="${l.id}">${bcWarn(l)?'<span class="cw">⚠</span> ':''}${esc(l.name)}<span class="ktag ${kindOf(l)}">${isFactory(l)?'FACTORY':'CUSTOM'}</span></button>`).join('');
+  $('viewBtn').textContent=S.all?'Show selected card':'Show all cards';fillSetLoads();chipsAfterRender();
   $('cards').innerHTML=(S.all?S.loads:[sel()]).filter(Boolean).map(cardHTML).join('');
   if(window.CH_READY){initCharts();hudStrip();secHints();}
   document.querySelectorAll('.dlOne').forEach(b=>b.disabled=!(DL||window.STANDALONE));
@@ -1360,19 +1637,77 @@ function render(){
 $('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.sel=b.dataset.id;S.all=false;fillForms();render()};
 envKeys.forEach(k=>$(k)&&$(k).addEventListener('input',()=>{S.env[k]=['units','click','step','air'].includes(k)?$(k).value:(k==='da'&&$(k).value===''?'':num($(k).value));if(k==='air')airUI();
   if(k==='click')S.env.units=S.env.click==='0.1'?'mil':'moa';render()}));
-loadKeys.forEach(k=>$('l_'+k).addEventListener('input',()=>{const L=sel();const v=$('l_'+k).value;L[k]=['weight','bc','mv','expMin'].includes(k)?num(v):v;
+loadKeys.forEach(k=>$('l_'+k).addEventListener('input',()=>{const L=editLoad(k);const v=$('l_'+k).value;L[k]=['weight','bc','mv','expMin'].includes(k)?num(v):v;
   if(k==='expMin')L.expAuto=false;
   if(['bc','bcType','weight'].includes(k))bcWarnUI();
   if(k==='name'&&L.expAuto!==false){const g=guessExp(v);if(g){L.expMin=g;L.expAuto=true;$('l_expMin').value=g}}
   render()}));
-function setMV(v){const L=sel();L.mv=Math.max(0,Math.round(v));$('mv_q').value=L.mv;$('l_mv').value=L.mv;render()}
-$('mv_q').addEventListener('input',()=>{const L=sel();L.mv=num($('mv_q').value);$('l_mv').value=$('mv_q').value;render()});
+function setMV(v){const L=editLoad('mv');L.mv=Math.max(0,Math.round(v));$('mv_q').value=L.mv;$('l_mv').value=L.mv;render()}
+$('mv_q').addEventListener('input',()=>{const L=editLoad('mv');L.mv=num($('mv_q').value);$('l_mv').value=$('mv_q').value;render()});
 $('mv_dn').onclick=()=>setMV(num(sel().mv)-10);
 $('mv_up').onclick=()=>setMV(num(sel().mv)+10);
 $('l_mv').addEventListener('input',()=>{$('mv_q').value=$('l_mv').value});
 $('l_name').addEventListener('input',()=>{$('mv_name').textContent=$('l_name').value;const o=$('s_load')&&$('s_load').selectedOptions[0];if(o)o.textContent=$('l_name').value});
-$('addBtn').onclick=()=>{const id='x'+Date.now();S.loads.push({id,name:'New load',weight:180,bc:.5,bcType:'G1',mv:2700,powder:'',charge:'',notes:''});S.sel=id;S.all=false;fillForms();$('loadBox').open=true;render()};
-$('dupBtn').onclick=()=>{const L=sel(),id='x'+Date.now();S.loads.push({...L,id,name:L.name+' (copy)'});S.sel=id;fillForms();render()};
+function addCustomLoad(){const id='x'+Date.now();S.loads.push({id,name:'New load',weight:180,bc:.5,bcType:'G1',mv:2700,powder:'',charge:'',notes:'',cart:curP().cartridge||''});S.sel=id;S.all=false;fillForms();render();save();openSettings('loads');$('loadBox').open=true}
+// ===== Factory ammo picker =====
+const LIBKEY='dh_library';
+let LIB_REMOTE=[];try{LIB_REMOTE=JSON.parse(localStorage.getItem(LIBKEY))||[]}catch(e){}
+function library(){const m=new Map(FACTORY.map(f=>[f.id,f]));LIB_REMOTE.forEach(r=>{if(r&&r.id)m.set(r.id,{...(m.get(r.id)||{}),...r})});
+  return [...m.values()].filter(f=>!f.hidden&&f.cart&&f.weight>0&&f.bc>0&&f.mv>0)}
+function libFor(cart){const k=cartKey(cart);return library().filter(f=>cartKey(f.cart)===k)}
+function barrelIn(p){const n=parseFloat(String(p&&p.barrel||'').replace(/[^0-9.]/g,''));return n>10&&n<40?n:0}
+const isMag=c=>/mag|prc|wsm|ultra|weatherby|rum|saum/i.test(c||'');
+function fpsPerIn(cart){return isMag(cart)?30:25}
+function adjMv(f,barrel,per){const tb=f.tb||24,b=barrel||tb;return Math.round((f.mv-(tb-b)*per)/5)*5}
+function loadFromFactory(f,barrel,per){const tb=f.tb||24,mv=adjMv(f,barrel,per),adj=barrel&&barrel!==tb;
+  return {id:uid('l'),cart:f.cart,name:f.name,weight:f.weight,bc:f.bc,bcType:f.bcType,mv,powder:'Factory',charge:'',
+    notes:`${f.brand} ${f.line} · box ${f.mv} fps (${tb}″ test barrel)${adj?` · est. for ${barrel}″`:''}`,mvChrono:false,
+    factory:{id:f.id,boxMv:f.mv,tb,barrel:barrel||tb,per}}}
+const FP={tab:'fac',sel:null};
+function fpOpen(){const p=$('fPanel');if(!p.hidden){p.hidden=true;return}
+  const cart=curP().cartridge||'';
+  if(cart){$('f_cart').innerHTML=`<option value="${esc(cart)}">${esc(cart)}</option>`;$('f_cart').value=cart;$('f_cart').disabled=true}
+  else{const cs=[...new Set([...Object.keys(PRESETS),...library().map(f=>f.cart)])].filter(c=>libFor(c).length);
+    $('f_cart').innerHTML=`<option value="">Choose your rifle's cartridge</option>`+cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('f_cart').value='';$('f_cart').disabled=false}
+  $('f_barrel').value=barrelIn(curP())||'';$('f_q').value='';FP.sel=null;fpTab('fac');fpList();p.hidden=false;
+  try{p.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}}
+function fpTab(t){FP.tab=t;document.querySelectorAll('#fPanel [data-ft]').forEach(b=>b.classList.toggle('on',b.dataset.ft===t));$('fFac').hidden=t!=='fac';$('fCus').hidden=t!=='cus'}
+function fpList(){const c=$('f_cart').value,q=$('f_q').value.trim().toLowerCase();
+  const list=library().filter(f=>cartKey(f.cart)===cartKey(c)&&(!q||`${f.brand} ${f.line} ${f.name} ${f.cart}`.toLowerCase().includes(q)));
+  if(FP.sel&&!list.some(f=>f.id===FP.sel))FP.sel=null;
+  $('f_list').innerHTML=list.length?list.map(f=>`<button class="frow ${FP.sel===f.id?'on':''}" data-fid="${esc(f.id)}"><b>${esc(f.name)}</b><span>${esc(f.line)}</span><span class="fnum">${f.mv} fps · ${f.bcType} ${Number(f.bc).toFixed(3)}</span></button>`).join('')
+    :`<div class="note" style="margin:6px 0">${q?'No matches.':`No factory loads listed for ${esc(c||'this rifle')} yet. Use Custom / handload.`}</div>`;
+  fpAdj()}
+function fpAdj(){const f=library().find(x=>x.id===FP.sel);$('f_adj').hidden=!f;if(!f)return;
+  const tb=f.tb||24, b=num($('f_barrel').value)||0, per=num($('f_per').value)||fpsPerIn(f.cart), mv=adjMv(f,b,per);
+  $('f_sum').innerHTML=`<b>${esc(f.brand)} ${esc(f.line)} · ${esc(f.name)}</b><br>${f.weight} gr · ${f.bcType} BC ${Number(f.bc).toFixed(3)} · box velocity ${f.mv} fps from a ${tb}″ test barrel`;
+  $('f_mv').innerHTML=b&&b!==tb?`Starting velocity for your ${b}″ barrel: <b>${mv} fps</b> (${mv<f.mv?'−':'+'}${Math.abs(f.mv-mv)} fps from the box)`:`Starting velocity: <b>${f.mv} fps</b> (box number). Enter your barrel length to adjust it.`}
+$('addBtn').onclick=fpOpen;
+document.querySelectorAll('#fPanel [data-ft]').forEach(btn=>btn.onclick=()=>fpTab(btn.dataset.ft));
+$('f_cart').onchange=fpList;$('f_q').addEventListener('input',fpList);
+['f_barrel','f_per'].forEach(i=>$(i).addEventListener('input',fpAdj));
+$('f_list').addEventListener('click',e=>{const r=e.target.closest('.frow');if(!r)return;FP.sel=r.dataset.fid;
+  const f=library().find(x=>x.id===FP.sel);if(f)$('f_per').value=fpsPerIn(f.cart);fpList();
+  try{$('f_adj').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}});
+$('f_add').onclick=()=>{const f=library().find(x=>x.id===FP.sel);if(!f)return;
+  const P0=curP(), setCart=!P0.cartridge;
+  if(!setCart&&cartKey(f.cart)!==cartKey(P0.cartridge))return toast(`That load is for ${f.cart}, not ${P0.cartridge}`);
+  const b=num($('f_barrel').value)||0, per=num($('f_per').value)||fpsPerIn(f.cart);
+  const have=S.loads.find(l=>l.factory&&l.factory.id===f.id);
+  if(have&&!$('f_add').dataset.c){$('f_add').dataset.c=1;$('f_add').textContent='Already on this rifle · tap again to add another';setTimeout(()=>{$('f_add').textContent='Add to '+curP().name;delete $('f_add').dataset.c},3500);return}
+  delete $('f_add').dataset.c;$('f_add').textContent='Add to '+curP().name;
+  const L=loadFromFactory(f,b,per);
+  if(setCart){P0.cartridge=f.cart;P0.loads.forEach(l=>l.cart=f.cart)}
+  P0.loads=P0.loads.filter(l=>!(l.name==='New load'&&!valid(l)&&!l.poi));
+  P0.loads.push(L);S.sel=L.id;S.all=false;
+  if(b&&!barrelIn(P0))P0.barrel=b+'″';
+  $('fPanel').hidden=true;
+  if(setCart){normalize(ROOT);refreshAll()}else{fillForms();render();save()}
+  toast(setCart?`Added ${f.name} · rifle set to ${f.cart}`:`Added ${f.name} · ${L.mv} fps`)};
+$('f_custom').onclick=()=>{$('fPanel').hidden=true;addCustomLoad()};
+function openAddLoad(){openSettings('loads');if($('fPanel').hidden)fpOpen()}
+$('fClose').onclick=()=>{$('fPanel').hidden=true};
+$('dupBtn').onclick=()=>{const L=sel(),id='x'+Date.now(),c={...clone(L),id,name:L.name+(isFactory(L)?' custom':' (copy)')};if(isFactory(L)){c.origin={factoryId:L.factory.id,from:L.name};delete c.factory;if(c.powder==='Factory')c.powder=''}S.loads.push(c);S.sel=id;fillForms();render();save();toast(isFactory(L)?'Custom copy made. Edit it freely.':'Load duplicated')};
 $('delBtn').onclick=()=>{if(S.loads.length<2)return toast('Keep at least one load');
   const p=curP(), i=p.loads.findIndex(l=>l.id===S.sel), gone=clone(p.loads[i]), wasZero=p.zeroLoad===gone.id;
   S.loads=S.loads.filter(l=>l.id!==gone.id);S.sel=S.loads[0].id;fillForms();render();
@@ -1392,16 +1727,16 @@ function shotSolve(){
   const E=S.env, F=fsFmt(fs), u=F.u, d=F.d, f=F.f, off=fs.off, click=F.click, mil=E.units==='mil';
   const zlL=S.loads.find(l=>l.id===curP().zeroLoad), zName=zlL?esc(zlL.name):'your zero load', isZero=zlL&&zlL.id===L.id;
   const brk=`<br>L/R = zero check ${lr(fs.baseR*f,d)} + wind ${lr(fs.windR*f,d)} = <b>${F.lr}</b>`;
-  const offNote=off?`<br>Zero check vs ${zName} built in: elev ${off.upMOA>0?'hold low':'U'} ${Math.abs(off.upMOA*f).toFixed(d)}, L/R ${lr(fs.baseR*f,d)} ${u}${brk}${off.stale?' · <span style="color:#F85149">checked against a different zero load</span>':''}`
-    :(isZero?`<br>Zero load for this rifle (no correction)`:(curP().zeroLoad?`<br><span style="color:#F85149">Not zero-checked against ${zName} yet: no L/R or elevation correction applied</span>`:''));
+  const offNote=off?`<br>Zero check vs ${zName} built in: elev ${off.upMOA>0?'hold low':'U'} ${Math.abs(off.upMOA*f).toFixed(d)}, L/R ${lr(fs.baseR*f,d)} ${u}${brk}${off.stale?' · <span style="color:var(--warn)">checked against a different zero load</span>':''}`
+    :(isZero?`<br>Zero load for this rifle (no correction)`:(curP().zeroLoad?`<br><span style="color:var(--warn)">Not zero-checked against ${zName} yet: no L/R or elevation correction applied</span>`:''));
   out.innerHTML=`<div class="dial">
    <div><div class="k">Elevation · ${fs.hold?'hold':'dial'}</div><div class="v">${F.elev}</div><div class="c">${F.elevSub}</div></div>
    <div><div class="k">L/R · dial</div><div class="v">${F.lr}</div><div class="c">${F.lrSub}</div></div></div>
    <div class="shotmeta">${esc(L.name)} · ${u} · clicks ${mil?click+' MIL':(click===0.25?'1/4':click===0.125?'1/8':click)+' MOA'}<br>
    Drop ${fs.drop.toFixed(1)}″${off?` (raw ${fs.rawDrop.toFixed(1)}″)`:''} · drift ${fs.drift.toFixed(1)}″ · crosswind ${Math.abs(fs.cross).toFixed(1)} mph (${fs.full}% value)<br>
    Impact ${Math.round(fs.fps)} fps · ${Math.round(fs.ftlb)} ft-lb · TOF ${fs.tof.toFixed(2)} s${fs.angD?` · angle-corrected to ${Math.round(fs.horiz)} yd`:''}${offNote}
-   ${bcWarn(L)?'<br><span style="color:#F85149">⚠ '+esc(bcWarn(L))+'</span>':''}${L.mvChrono?'':'<br><span style="color:#FF9F0A">MV is an estimate: chronograph to confirm</span>'}
-   ${fs.lowE?'<br><span style="color:#F85149">Below your '+E.minE+' ft-lb minimum</span>':''}${fs.noExp?'<br><span style="color:#F85149">Below '+expOf(L)+' fps expansion minimum: bullet may not expand</span>':''}${fs.trans?'<br><span style="color:#F85149">Transonic: under 1,340 fps</span>':''}</div>`;
+   ${bcWarn(L)?'<br><span style="color:var(--warn)">⚠ '+esc(bcWarn(L))+'</span>':''}${L.mvChrono?'':'<br><span style="color:var(--acc)">MV is an estimate: chronograph to confirm</span>'}
+   ${fs.lowE?'<br><span style="color:var(--warn)">Below your '+E.minE+' ft-lb minimum</span>':''}${fs.noExp?'<br><span style="color:var(--warn)">Below '+expOf(L)+' fps expansion minimum: bullet may not expand</span>':''}${fs.trans?'<br><span style="color:var(--warn)">Transonic: under 1,340 fps</span>':''}</div>`;
 }
 function fillZero(){
   const el=$('zeroLoad'); el.innerHTML='<option value="">— not set —</option>'+S.loads.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
@@ -1410,7 +1745,7 @@ function fillZero(){
 function fillZC(){const L=sel(); if(!L)return; const p=L.poi||{}, E=S.env, zl=curP().zeroLoad, zlL=S.loads.find(l=>l.id===zl);
   if($('zcName'))$('zcName').textContent=L.name;
   $('zcHelp').innerHTML=zl?(L.id===zl?`This is your zero load. Leave blank if it hits point of aim; enter where it lands if your zero is off.`:`Shoot <b>${esc(L.name)}</b> with your turrets at zero (zeroed with <b>${esc(zlL?zlL.name:'?')}</b>), in calm wind, 3–5 shots. Enter where the group center landed compared to your aim point.`)
-    :`Pick the load your rifle is zeroed with above. Then shoot this load with turrets at zero and enter where the group landed.`;
+    :`Pick the zero load in the Rifle section first. Then shoot this load with turrets at zero and enter where the group landed.`;
   $('zc_dist').value=p.dist||E.zero; $('zc_unit').value=p.unit||'in'; $('zc_v').value=p.v||''; $('zc_vDir').value=p.vDir||'high'; $('zc_h').value=p.h||''; $('zc_hDir').value=p.hDir||'left';
   zcOutRender();
 }
@@ -1426,7 +1761,7 @@ function zcSave(){const L=sel(); if(!L)return; const v=num($('zc_v').value), h=n
 ['zc_dist','zc_v','zc_h'].forEach(i=>$(i).addEventListener('input',zcSave));
 ['zc_unit','zc_vDir','zc_hDir'].forEach(i=>$(i).addEventListener('change',zcSave));
 $('zcClear').onclick=()=>{const L=sel();if(L){delete L.poi;fillZC();render();save();toast('Zero check cleared')}};
-$('zeroLoad').onchange=()=>{curP().zeroLoad=$('zeroLoad').value;fillZC();render();save()};
+$('zeroLoad').onchange=()=>{setZeroLoad($('zeroLoad').value);fillZC()};
 function fillShot(){
   if(!$('s_load'))return;
   $('s_load').innerHTML=S.loads.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
@@ -1461,7 +1796,7 @@ $('dlOne').onclick=()=>download([sel()]);
 fillShot();fillForms();$('fmt').value=S.fmt||'full';$('ftype').value=ROOT.ftype||'pdf';render();setDL();
 if(window.claude&&claude.use){claude.use('downloads').then(d=>{DL=d;setDL()}).catch(()=>{DL=null;setDL()})}
 
-$('l_mvChrono').addEventListener('change',()=>{const L=sel();if(!L)return;L.mvChrono=$('l_mvChrono').checked;render()});
+$('l_mvChrono').addEventListener('change',()=>{const ch=$('l_mvChrono').checked;const L=editLoad('mv');$('l_mvChrono').checked=ch;if(!L)return;L.mvChrono=$('l_mvChrono').checked;render()});
 $('l_bcType').addEventListener('change',()=>{const L=sel();if(L){L.bcType=$('l_bcType').value;bcWarnUI();render()}});
 async function saveFile(name,data,mime){
   if(window.STANDALONE&&!DL){const u=URL.createObjectURL(new Blob([data],{type:mime}));const el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return toast('Saved')}
@@ -1471,22 +1806,30 @@ async function saveFile(name,data,mime){
 }
 // ===== Rifles (profiles) =====
 const presetFor=c=>{const k=cartKey(c);const n=Object.keys(PRESETS).find(x=>cartKey(x)===k);return n?PRESETS[n]:null};
+function syncRigName(){const o=$('setPSel')&&$('setPSel').selectedOptions[0];if(o)o.textContent=curP().name+(curP().cartridge?' — '+curP().cartridge:'');if($('loadsFor'))$('loadsFor').textContent='· '+curP().name.toUpperCase();if($('f_add'))$('f_add').textContent='Add to '+curP().name}
 function rigSub(){const p=curP();return [p.cartridge,p.rifle,p.scope,p.barrel?p.barrel+' barrel':'',p.twist?p.twist+' twist':''].filter(Boolean).join(' · ')}
 function fillPSel(){
   $('pSel').innerHTML=ROOT.profiles.map(p=>`<option value="${p.id}">${esc(p.name)}${p.cartridge?' — '+esc(p.cartridge):''}</option>`).join('');
   $('pSel').value=ROOT.pid; $('rigSub').textContent=rigSub();
+  if($('setPSel')){$('setPSel').innerHTML=$('pSel').innerHTML;$('setPSel').value=ROOT.pid}
+  if($('loadsFor'))$('loadsFor').textContent='· '+curP().name.toUpperCase();
+  if($('f_add'))$('f_add').textContent='Add to '+curP().name;
   const names=new Set([...Object.keys(PRESETS),...ROOT.profiles.map(p=>p.cartridge).filter(Boolean)]);
   $('cartList').innerHTML=[...names].map(n=>`<option value="${esc(n)}">`).join('');
 }
-function fillPForm(){const p=curP();$('pEditName').textContent=p.name;['name','cartridge','rifle','scope','barrel','twist'].forEach(k=>$('p_'+k).value=p[k]||'');
+function fillPForm(){const p=curP();if($('p_cartNote'))$('p_cartNote').hidden=true;$('pEditName').textContent=p.name;['name','cartridge','rifle','scope','barrel','twist'].forEach(k=>$('p_'+k).value=p[k]||'');
 }
 function refreshAll(){fillPSel();fillShot();fillForms();$('fmt').value=S.fmt||'full';render();if(!$('pPanel').hidden)fillPForm();save()}
 $('pSel').onchange=()=>{ROOT.pid=$('pSel').value;refreshAll();toast(curP().name)};
 $('pManage').onclick=()=>{const pn=$('pPanel');pn.hidden=!pn.hidden;if(!pn.hidden){$('nPanel').hidden=true;fillPForm()}};
 $('pClose').onclick=()=>{$('pPanel').hidden=true};
 ['name','rifle','scope','barrel','twist'].forEach(k=>$('p_'+k).addEventListener('input',()=>{curP()[k]=$('p_'+k).value;if(k==='name')$('pEditName').textContent=curP().name;
-  const o=$('pSel').selectedOptions[0];if(o)o.textContent=curP().name+(curP().cartridge?' — '+curP().cartridge:'');$('rigSub').textContent=rigSub();if($('rf_'+k))$('rf_'+k).value=curP()[k]||'';secHints();save()}));
+  const o=$('pSel').selectedOptions[0];if(o)o.textContent=curP().name+(curP().cartridge?' — '+curP().cartridge:'');$('rigSub').textContent=rigSub();syncRigName();if($('rf_'+k))$('rf_'+k).value=curP()[k]||'';secHints();save()}));
 $('p_cartridge').addEventListener('change',()=>{const p=curP(),oldK=cartKey(p.cartridge),nv=$('p_cartridge').value.trim(),newK=cartKey(nv);
+  const real=p.loads.filter(l=>cartKey(l.cart||p.cartridge)!==newK&&!(l.name==='New load'&&!l.poi));
+  if(oldK!==newK&&real.length){$('p_cartridge').value=p.cartridge;const n=$('p_cartNote');n.hidden=false;
+    n.textContent=`This rifle has ${real.length} load${real.length===1?'':'s'} for ${p.cartridge}. Loads must match the rifle’s cartridge, so delete those first or add a new rifle for ${nv||'that cartridge'}.`;return}
+  $('p_cartNote').hidden=true;p.loads.forEach(l=>l.cart=nv);
   p.cartridge=nv;
   if(oldK!==newK&&ROOT.carts[oldK]&&!ROOT.profiles.some(q=>q!==p&&cartKey(q.cartridge)===oldK)){
     const src=ROOT.carts[oldK]; delete ROOT.carts[oldK];
@@ -1502,6 +1845,7 @@ $('pDel').onclick=()=>{const b=$('pDel');if(ROOT.profiles.length<2)return toast(
   ROOT.profiles=ROOT.profiles.filter(p=>p.id!==ROOT.pid);ROOT.pid=ROOT.profiles[0].id;refreshAll();fillPForm();
   toast(`Deleted ${gone.name}`,()=>{if(ROOT.profiles.some(p=>p.id===gone.id))return;ROOT.profiles.splice(Math.min(i,ROOT.profiles.length),0,gone);ROOT.pid=gone.id;refreshAll();if(!$('pPanel').hidden)fillPForm();toast('Rifle restored')})};
 function fillNewForm(){
+  if($('n_click'))$('n_click').value='0.25';
   const known=new Set(Object.keys(PRESETS));ROOT.profiles.forEach(q=>{if(q.cartridge&&![...known].some(k=>cartKey(k)===cartKey(q.cartridge)))known.add(q.cartridge)});
   $('n_cartSel').innerHTML='<option value="">Choose a cartridge…</option>'+[...known].map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')+'<option value="__other">Other (type it in)…</option>';
   ['n_name','n_cartridge','n_rifle','n_scope'].forEach(i=>$(i).value='');$('n_start').value='preset';
@@ -1518,16 +1862,18 @@ $('pAdd').onclick=()=>{
   if(!cart)return nErr('Type the cartridge name.',$('n_cartridge'));
   const mode=$('n_start').value, pre=presetFor(cart);
   let loads=[];
+  if(mode==='copy'&&cartKey(curP().cartridge)!==cartKey(cart))return nErr(`Can’t copy: ${curP().name}’s loads are ${curP().cartridge||'another cartridge'}, and this rifle is ${cart}. Pick “Common loads” or “Start blank”.`,$('n_start'));
   if(mode==='copy')loads=clone(curP().loads);
+  else if(mode==='preset'&&libFor(cart).length)loads=libFor(cart).map(f=>loadFromFactory(f,0,fpsPerIn(f.cart)));
   else if(mode==='preset'&&pre)loads=clone(pre.loads||DEF_LOADS);
-  loads.forEach(l=>{l.id=uid('l');delete l.poi});
+  loads.forEach(l=>{l.id=uid('l');delete l.poi;l.cart=cart});
   const name=$('n_name').value.trim()||cart;
-  const p=newProfile({name,cartridge:cart,rifle:$('n_rifle').value.trim(),scope:$('n_scope').value.trim(),env:{...curP().env},loads});
+  const p=newProfile({name,cartridge:cart,rifle:$('n_rifle').value.trim(),scope:$('n_scope').value.trim(),env:{...curP().env,click:$('n_click').value,units:$('n_click').value==='0.1'?'mil':'moa'},loads});
   ROOT.profiles.push(p);normalize(ROOT);ROOT.pid=p.id;
   $('nPanel').hidden=true;$('pPanel').hidden=true;
   refreshAll();
   try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
-  toast(mode==='preset'&&!pre?`Added ${name} (no preset for ${cart}; starter load created)`:`Added ${name}`);
+  toast(mode==='preset'&&!pre&&!libFor(cart).length?`Added ${name} (no preset for ${cart}; starter load created)`:`Added ${name}`);
 };
 $('pBackup').onclick=()=>{const d=new Date(),ds=d.toISOString().slice(0,10);
   saveFile(`Dial & Hold backup ${ds}.json`,JSON.stringify({app:'shooting-data-book',v:2,exported:d.toISOString(),root:ROOT}),'application/json')};
@@ -1539,10 +1885,13 @@ $('pImport').onchange=async()=>{const f=$('pImport').files[0];$('pImport').value
   Object.entries(R.carts||{}).forEach(([k,b])=>{const dst=ROOT.carts[k]=ROOT.carts[k]||{ld:[],ldSel:null};
     (b.ld||[]).forEach(d=>{const i=dst.ld.findIndex(x=>x.id===d.id);if(i>=0)dst.ld[i]=d;else dst.ld.push(d);ns++})});
   normalize(ROOT);refreshAll();if(!$('pPanel').hidden)fillPForm();toast(`Imported ${np} rifle${np===1?'':'s'}`)};
-['name','scope'].forEach(k=>$('rf_'+k).addEventListener('input',()=>{curP()[k]=$('rf_'+k).value;const o=$('pSel').selectedOptions[0];if(o)o.textContent=curP().name+(curP().cartridge?' — '+curP().cartridge:'');$('rigSub').textContent=rigSub();if($('p_'+k))$('p_'+k).value=curP()[k];secHints();save()}));
+['name','scope'].forEach(k=>$('rf_'+k).addEventListener('input',()=>{curP()[k]=$('rf_'+k).value;const o=$('pSel').selectedOptions[0];if(o)o.textContent=curP().name+(curP().cartridge?' — '+curP().cartridge:'');$('rigSub').textContent=rigSub();syncRigName();if($('p_'+k))$('p_'+k).value=curP()[k];secHints();save()}));
 fillPSel();
 // ===== Cloud sync: one private doc per person (data/users/<id>/book) =====
 const SYNCKEY='shootingbook_sync';
+const SB=(window.DH_CONFIG&&DH_CONFIG.supabaseUrl&&DH_CONFIG.supabaseAnonKey)?{url:String(DH_CONFIG.supabaseUrl).trim().replace(/\/+$/,''),key:String(DH_CONFIG.supabaseAnonKey).trim()}:null;
+const SBKEY='dh_session';
+let sbSess=null;try{sbSess=JSON.parse(localStorage.getItem(SBKEY))}catch(e){}
 let SY={}; try{SY=JSON.parse(localStorage.getItem(SYNCKEY))||{}}catch(e){}
 const sySave=()=>{try{localStorage.setItem(SYNCKEY,JSON.stringify(SY))}catch(e){}};
 let syRef=null, syState='init', syCloud=null, syApplying=false, syTimer=null, syWriting=false, syDirty=false;
@@ -1554,8 +1903,10 @@ function syRender(){if(typeof hudStrip==='function'&&window.CH_READY)hudStrip();
   const dot=c=>`<span class="syncdot ${c}"></span>`;
   btns.hidden=!(syState==='on'||syState==='empty');
   $('syncPull').hidden=syState!=='on';
+  if(SB){$('sbAuth').hidden=!!sbSess;$('sbAcct').hidden=!sbSess;if(sbSess)$('sbWho').textContent='Signed in as '+(sbSess.user&&sbSess.user.email||'')}
   if(syState==='init')st.innerHTML=dot('warn')+'Connecting to sync…';
-  else if(syState==='off')st.innerHTML=dot('off')+(window.STANDALONE?'Sync isn’t available in the offline copy. Use the backup file to move data.':'Sync isn’t available in this view. Changes are saved on this device only.');
+  else if(syState==='signedout')st.innerHTML=dot('warn')+'Sign in to keep your rifles in sync between your phone and laptop. No account needed to use the app; without one, data stays on this device.';
+  else if(syState==='off')st.innerHTML=dot('off')+(window.STANDALONE?'Sync is off in this copy. Use Download backup and Import backup to move data between devices.':'Sync isn’t available in this view. Changes are saved on this device only.');
   else if(syState==='slow')st.innerHTML=dot('warn')+'Can’t reach sync right now. Changes are saved on this device and will sync when it reconnects.';
   else if(syState==='empty')st.innerHTML=dot('warn')+'Sync is ready but nothing is saved yet. Tap below on the device with the data you want to keep.';
   else if(syState==='on')st.innerHTML=dot('ok')+`Synced across your devices${syCloud&&syCloud.updatedAt?` · last change ${fmtWhen(syCloud.updatedAt)}${syCloud.by?' from '+esc(syCloud.by):''}`:''}.`;
@@ -1568,12 +1919,12 @@ async function syPushNow(){
   if(syWriting){syDirty=true;return}
   syWriting=true;
   const body={v:2,profiles:clone(ROOT.profiles),updatedAt:Date.now(),by:devLabel()};
-  try{await syRef.set(body);SY.lastApplied=body.updatedAt;sySave();syCloud=body;syState='on'}
-  catch(e){const c=e&&e.code;if(c==='quota_exceeded')toast('Sync storage is full');else if(c!=='unavailable')toast('Sync failed; saved on this device')}
+  try{await syRef.set(body);SY.lastApplied=body.updatedAt;SY.pending=false;sySave();syCloud=body;syState='on'}
+  catch(e){const c=e&&e.code;if(c==='auth'){syState='signedout'}else if(SB)syState='slow';if(c==='quota_exceeded')toast('Sync storage is full');else if(c!=='unavailable')toast('Sync failed; saved on this device')}
   syWriting=false; if(syDirty){syDirty=false;syPushNow()}
   syRender();
 }
-function syQueue(){if(syApplying||syState!=='on')return;clearTimeout(syTimer);syTimer=setTimeout(syPushNow,1200)}
+function syQueue(){if(syApplying)return;if(SB&&SY.lastApplied){SY.pending=true;SY.editAt=Date.now();sySave()}if(syState!=='on')return;clearTimeout(syTimer);syTimer=setTimeout(syPushNow,1200)}
 function syApply(cloud){
   syApplying=true;
   try{localStorage.setItem(KEY+'_before_sync',JSON.stringify(ROOT))}catch(e){}
@@ -1585,6 +1936,7 @@ function syApply(cloud){
   syApplying=false;
 }
 async function syStart(){
+  if(SB)return sbStart();
   if(!(window.claude&&claude.use)){syState='off';return syRender()}
   let db=null,user=null,uid=null;
   try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);uid=user&&await user.id()}catch(e){}
@@ -1601,6 +1953,75 @@ async function syStart(){
   },e=>{clearTimeout(slow);syState=(e&&e.code==='unavailable')?'slow':'off';syRender()});
   syRender();
 }
+// ===== Account sync for the hosted app (Supabase, configured in config.js) =====
+let sbTimer=null, sbRefreshing=null, sbPulling=false;
+function sbSaveSess(s){sbSess=s;try{s?localStorage.setItem(SBKEY,JSON.stringify(s)):localStorage.removeItem(SBKEY)}catch(e){}}
+function sbKeep(j){if(!j||!j.access_token)return null;
+  const s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at?j.expires_at*1000:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user&&j.user.id,email:j.user&&j.user.email}};
+  sbSaveSess(s);return s}
+async function sbFetch(path,opt={},auth=true){
+  const h={apikey:SB.key,'Content-Type':'application/json',...(opt.headers||{})};
+  if(auth){const t=await sbToken();if(!t)throw {code:'auth'};h.Authorization='Bearer '+t}
+  let r;try{r=await fetch(SB.url+path,{...opt,headers:h})}catch(e){throw {code:'unavailable'}}
+  if(r.status===401&&auth){sbSaveSess(null);throw {code:'auth'}}
+  if(!r.ok){let m='';try{const j=await r.json();m=j.msg||j.message||j.error_description||j.error||''}catch(e){}throw {code:'http',status:r.status,msg:m}}
+  const tx=await r.text();return tx?JSON.parse(tx):null}
+async function sbToken(){if(!sbSess)return null;
+  if(Date.now()<(sbSess.expires_at||0)-60000)return sbSess.access_token;
+  if(!sbRefreshing)sbRefreshing=(async()=>{try{return sbKeep(await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:sbSess.refresh_token})},false))}
+    catch(e){if(e.code==='http'&&e.status>=400&&e.status<500)sbSaveSess(null);throw e}finally{setTimeout(()=>{sbRefreshing=null},0)}})();
+  const s=await sbRefreshing;return s&&s.access_token}
+const sbRef={async set(body){await sbFetch('/rest/v1/books?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+  body:JSON.stringify({user_id:sbSess.user.id,data:body,updated_at:new Date(body.updatedAt).toISOString()})})}};
+async function sbPull(){
+  if(!SB||!sbSess||syWriting||sbPulling)return;sbPulling=true;
+  try{
+    let c;
+    try{const rows=await sbFetch(`/rest/v1/books?select=data&user_id=eq.${encodeURIComponent(sbSess.user.id)}`);c=rows&&rows[0]?rows[0].data:null}
+    catch(e){syState=e.code==='auth'?'signedout':'slow';return}
+    if(!c){syCloud=null;syState='empty';return}
+    syCloud=c;syState='on';
+    const newer=(c.updatedAt||0)>(SY.lastApplied||0);
+    if(!SY.lastApplied){syApply(c);toast('Loaded your rifles from your account')}
+    else if(newer&&SY.pending&&(SY.editAt||0)>(c.updatedAt||0))await syPushNow();
+    else if(newer){syApply(c);SY.pending=false;sySave();toast(`Updated from ${c.by||'your other device'}`)}
+    else if(SY.pending)await syPushNow();
+  }finally{sbPulling=false;syRender()}}
+async function sbStart(){
+  onSaveHook=syQueue;syRef=sbRef;sbLibrary();
+  if(!sbSess){syState='signedout';return syRender()}
+  syState='init';syRender();await sbPull();
+  if(!sbTimer){sbTimer=setInterval(()=>{if(document.visibilityState==='visible')sbPull()},60000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbPull()});
+    addEventListener('online',()=>sbPull())}}
+async function sbLibrary(){
+  try{const rows=await sbFetch('/rest/v1/load_library?select=*',{headers:{Authorization:'Bearer '+SB.key}},false);
+    if(!Array.isArray(rows))return;
+    LIB_REMOTE=rows.map(r=>{const o={id:r.id};const put=(k,v)=>{if(v!==null&&v!==undefined&&v!==''&&!(typeof v==='number'&&isNaN(v)))o[k]=v};
+      put('cart',r.cart);put('brand',r.brand);put('line',r.line);put('bullet',r.bullet);put('name',r.name);put('weight',Number(r.weight));put('bc',Number(r.bc));
+      put('bcType',r.bc_type);put('mv',Number(r.mv));put('tb',Number(r.test_barrel));if(r.hidden)o.hidden=true;return o});
+    localStorage.setItem(LIBKEY,JSON.stringify(LIB_REMOTE))}catch(e){}}
+function sbMsg(t,ok){const m=$('sbMsg');m.hidden=!t;m.textContent=t||'';m.style.color=ok?'':'var(--warn)'}
+async function sbAuth(up){
+  const e=$('sbEmail').value.trim(), p=$('sbPw').value;
+  if(!/^\S+@\S+\.\S+$/.test(e))return sbMsg('Enter your email address.');
+  if(p.length<6)return sbMsg('Passwords need at least 6 characters.');
+  $('sbIn').disabled=$('sbUp').disabled=true;sbMsg(up?'Creating your account…':'Signing in…',true);
+  try{
+    if(up){const s=sbKeep(await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:e,password:p})},false));
+      if(!s)return sbMsg('Account created. Open the confirmation email, tap the link, then come back here and tap Sign in.',true)}
+    else sbKeep(await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:e,password:p})},false));
+    $('sbPw').value='';sbMsg('');SY.lastApplied=0;SY.pending=false;sySave();await sbStart();
+  }catch(err){sbMsg(err.code==='unavailable'?'Can’t reach the sync server. Check your connection and try again.':(err.msg||'That didn’t work. Check your email and password.'))}
+  finally{$('sbIn').disabled=$('sbUp').disabled=false}}
+if(SB){
+  $('sbIn').onclick=()=>sbAuth(false);$('sbUp').onclick=()=>sbAuth(true);
+  $('sbPw').addEventListener('keydown',e=>{if(e.key==='Enter')sbAuth(false)});
+  $('sbOut').onclick=()=>syConfirm($('sbOut'),'Tap again to sign out',async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}
+    sbSaveSess(null);SY.lastApplied=0;SY.pending=false;sySave();syCloud=null;syState='signedout';syRender();toast('Signed out. Your data stays on this device.')});
+}
+document.getElementById('hudStrip').addEventListener('click',e=>{if(!e.target.closest('.sy'))return;
+  openSettings('data')});
 onSaveHook=syQueue;
 function syConfirm(btn,label,fn){if(!btn.dataset.c){btn.dataset.c=1;const t=btn.textContent;btn.textContent=label;setTimeout(()=>{btn.textContent=t;delete btn.dataset.c},3500);return}delete btn.dataset.c;fn()}
 $('syncPush').onclick=()=>syConfirm($('syncPush'),'Tap again: replace data on all devices',async()=>{$('syncPush').textContent="Use this device's data on all devices";syState='on';await syPushNow();toast('This device’s data is now on all devices')});
@@ -1619,9 +2040,9 @@ function fineRows(L){
 function niceTicks(lo,hi,n){const span=hi-lo||1, raw=span/n, mag=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/mag;
   const step=(f<1.5?1:f<3?2:f<7?5:10)*mag, out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(+v.toFixed(6));return {ticks:out,step}}
 const CH_DEF={
-  drop:{label:'DROP',unit:'in',col:'var(--acc)',hex:'#FF9F0A',get:r=>r.dropIn,fmt:v=>`${nz(-v,1)}″`},
-  vel:{label:'VELOCITY',unit:'fps',col:'var(--cyan)',hex:'#39D0FF',get:r=>r.fps,fmt:v=>`${Math.round(v).toLocaleString()} fps`},
-  energy:{label:'ENERGY',unit:'ft-lb',col:'var(--blue)',hex:'#3080F8',get:r=>r.ftlb,fmt:v=>`${Math.round(v).toLocaleString()} ft-lb`}
+  drop:{label:'DROP',unit:'in',col:'var(--acc)',get hex(){return TH('acc')},get:r=>r.dropIn,fmt:v=>`${nz(-v,1)}″`},
+  vel:{label:'VELOCITY',unit:'fps',col:'var(--cyan)',get hex(){return TH('cyan')},get:r=>r.fps,fmt:v=>`${Math.round(v).toLocaleString()} fps`},
+  energy:{label:'ENERGY',unit:'ft-lb',col:'var(--blue)',get hex(){return TH('blue')},get:r=>r.ftlb,fmt:v=>`${Math.round(v).toLocaleString()} ft-lb`}
 };
 var ENV_OPEN=false;
 function geoAlt(btn){
@@ -1639,13 +2060,13 @@ function envSum(){const E=S.env;const air=E.air==='press'&&num(E.press)?`${num(E
   return `${air} · ${E.temp}°F · ${num(E.minE)} ft-lb`}
 function envHTML(){const E=S.env,m=E.air||'alt',o=(v,t)=>`<option value="${v}" ${m===v?'selected':''}>${t}</option>`;
   return `<details class="envdd" ${ENV_OPEN?'open':''}><summary><span class="k">ENVIRONMENT</span><span class="es">${envSum()}</span><span class="tog" aria-hidden="true"></span></summary>
-  <div class="egrid">
+  <div class="egrid"><div class="full ehelp"><button class="qh" data-help="env" aria-label="Help: environment">?</button> What these settings do</div>
    <label class="full">Air from<select class="e-air">${o('alt','Altitude (standard day)')}${o('press','Station pressure')}${o('da','Density altitude')}</select></label>
    <button class="btn e-geo full" type="button">⌖ Use my location for altitude</button>
    <label ${m==='alt'?'':'hidden'}>Altitude (ft)<input class="e-alt" data-k="alt" type="number" step="500" inputmode="numeric" value="${E.alt??''}"></label>
    <label ${m==='press'?'':'hidden'}>Pressure (inHg)<input class="e-press" data-k="press" type="number" step="0.01" inputmode="decimal" placeholder="24.85" value="${E.press??''}"></label>
    <label ${m==='da'?'':'hidden'}>Density alt (ft)<input class="e-da" data-k="da" type="number" step="100" inputmode="numeric" placeholder="7200" value="${E.da??''}"></label>
-   <label>Temp (°F)<input class="e-temp" data-k="temp" type="number" step="5" inputmode="numeric" value="${E.temp??''}"></label>
+   <label>Temp (°F)<input class="e-temp" data-k="temp" type="number" step="5" value="${E.temp??''}"></label>
    <label>Min energy (ft-lb)<input class="e-minE" data-k="minE" type="number" step="100" inputmode="numeric" value="${E.minE??''}"></label>
    <button class="btn e-reset" type="button">Reset environment</button>
   </div></details>`}
@@ -1664,7 +2085,7 @@ function chartHTML(L){
   <div class="readout vals"></div>
   <div class="fnote"></div>
   <div class="fc wide rngset"><span class="k">CHART &amp; TABLE TO · YD</span><div class="rin"><button class="rb rbm" data-v="-100" aria-label="Shorter max range">−</button><span class="rsv">${num(S.env.maxr)}</span><button class="rb rbm" data-v="100" aria-label="Longer max range">+</button></div></div>
-  <div class="trajhead"><span class="hudtag">TRAJECTORY</span>
+  <div class="trajhead"><span class="hudtag">TRAJECTORY <button class="qh" data-help="chart" aria-label="Help: chart">?</button></span>
    <div class="seg3">${Object.entries(CH_DEF).map(([k,d])=>`<button class="segb ${CH_METRIC===k?'on':''}" data-m="${k}">${d.label}</button>`).join('')}</div></div>
   <div class="plot"></div>
   <div class="trajhint">Drag along the chart to set the range</div></div>`;
@@ -1677,9 +2098,9 @@ function drawChart(el,L){
   const xs=rows.map(r=>r.r), ys=rows.map(d.get);
   let lo=Math.min(...ys), hi=Math.max(...ys);
   const thr=[];
-  if(CH_METRIC==='energy'&&num(E.minE))thr.push({v:num(E.minE),c:'#F85149',t:`MIN ${num(E.minE)}`});
-  if(CH_METRIC==='vel'){if(expOf(L))thr.push({v:expOf(L),c:'#FF9F0A',t:`EXPANSION ${expOf(L)}`});thr.push({v:1340,c:'#F85149',t:'TRANSONIC'})}
-  if(CH_METRIC==='drop')thr.push({v:0,c:'#8B949E',t:'LOS'});
+  if(CH_METRIC==='energy'&&num(E.minE))thr.push({v:num(E.minE),get c(){return TH('warn')},t:`MIN ${num(E.minE)}`});
+  if(CH_METRIC==='vel'){if(expOf(L))thr.push({v:expOf(L),get c(){return TH('acc')},t:`EXPANSION ${expOf(L)}`});thr.push({v:1340,get c(){return TH('warn')},t:'TRANSONIC'})}
+  if(CH_METRIC==='drop')thr.push({v:0,get c(){return TH('mute')},t:'LOS'});
   thr.forEach(t=>{lo=Math.min(lo,t.v);hi=Math.max(hi,t.v)});
   const pad=(hi-lo)*0.06||1; lo-=pad; hi+=pad;
   const xmax=xs[xs.length-1], X=v=>pl+v/xmax*iw, Y=v=>pt+(hi-v)/(hi-lo)*ih;
@@ -1693,8 +2114,8 @@ function drawChart(el,L){
   const lblEvery=xmax>600?200:100;for(let v=0;v<=xmax+1e-6;v+=100){s+=`<line y1="${pt}" y2="${pt+ih}" x1="${X(v)}" x2="${X(v)}" class="gl v"/>`;if(v%lblEvery===0)s+=`<text x="${X(v)}" y="${H-8}" class="ax" text-anchor="middle">${v}</text>`}
   s+=`<text x="4" y="${pt+8}" class="ax u">${d.unit.toUpperCase()}</text>`;
   thr.forEach(t=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t.v)}" y2="${Y(t.v)}" stroke="${t.c}" class="thr"/><text x="${W-pr-2}" y="${Y(t.v)-3}" fill="${t.c}" class="thl" text-anchor="end">${t.t}</text>`});
-  if(lim.eR&&lim.eR<xmax&&CH_METRIC==='energy')s+=`<line x1="${X(lim.eR)}" x2="${X(lim.eR)}" y1="${pt}" y2="${pt+ih}" stroke="#F85149" class="thr"/>`;
-  if(lim.xR&&lim.xR<xmax&&CH_METRIC==='vel')s+=`<line x1="${X(lim.xR)}" x2="${X(lim.xR)}" y1="${pt}" y2="${pt+ih}" stroke="#FF9F0A" class="thr"/>`;
+  if(lim.eR&&lim.eR<xmax&&CH_METRIC==='energy')s+=`<line x1="${X(lim.eR)}" x2="${X(lim.eR)}" y1="${pt}" y2="${pt+ih}" stroke="${TH('warn')}" class="thr"/>`;
+  if(lim.xR&&lim.xR<xmax&&CH_METRIC==='vel')s+=`<line x1="${X(lim.xR)}" x2="${X(lim.xR)}" y1="${pt}" y2="${pt+ih}" stroke="${TH('acc')}" class="thr"/>`;
   s+=`<path d="${area}" fill="url(#${gid})"/><path d="${path}" fill="none" stroke="${d.hex}" stroke-width="2" class="curve"/>`;
   s+=`<g class="cur"><line class="cl" y1="${pt}" y2="${pt+ih}"/><circle class="cd" r="4.5" fill="${d.hex}"/><circle class="cr" r="9" fill="none" stroke="${d.hex}"/></g>`;
   s+=`<rect x="${pl}" y="${pt}" width="${iw}" height="${ih}" fill="transparent" class="hit"/></svg>`;
@@ -1767,7 +2188,7 @@ function drawChart(el,L){
 function hudStrip(){const E=S.env,L=sel(),st=document.getElementById('hudStrip');if(!st)return;
   const zl=S.loads.find(l=>l.id===curP().zeroLoad);
   const air=E.air==='press'&&num(E.press)?['PRESS',`${num(E.press).toFixed(2)} INHG`]:E.air==='da'&&E.da!==''?['DENSITY ALT',`${num(E.da).toLocaleString()} FT`]:['ALT',`${Number(E.alt).toLocaleString()} FT`];
-  const sy=typeof syState==='undefined'?'off':syState, syl={on:['SYNCED','ok'],empty:['NOT SET UP','warn'],init:['CONNECTING','warn'],slow:['THIS DEVICE','warn'],off:['THIS DEVICE','off']}[sy]||['—','off'];
+  const sy=typeof syState==='undefined'?'off':syState, syl={on:['SYNCED','ok'],empty:['NOT SET UP','warn'],init:['CONNECTING','warn'],slow:['OFFLINE','warn'],off:['THIS DEVICE','off'],signedout:['SIGN IN','warn']}[sy]||['—','off'];
   st.innerHTML=`<span class="hs sy ${syl[1]}"><i>SYNC</i><b><span class="sd"></span>${syl[0]}</b></span>`+[['ZERO',`${E.zero} YD`],air,['TEMP',`${E.temp}°F`],['UNITS',`${(E.units||'moa').toUpperCase()}`],['ZERO LOAD',zl?esc(zl.name).toUpperCase():'—']]
    .map(([k,v])=>`<span class="hs"><i>${k}</i><b>${v}</b></span>`).join('');
 }
@@ -1852,7 +2273,7 @@ function secHints(){const L=sel(),E=S.env;
   const set=(id,h)=>{const el=$(id);if(el)el.innerHTML=h};
   set('rfTitle',esc((curP().name||'').trim()||'Rifle'));if(!L)return;
   const air=E.air==='press'&&num(E.press)?`${num(E.press).toFixed(2)} inHg`:E.air==='da'&&E.da!==''?`DA ${num(E.da).toLocaleString()} ft`:`${Number(E.alt).toLocaleString()} ft`;
-  set('hEnv',[esc(curP().scope||'No optic set'),`${E.sh}″ sight`,({'0.25':'1/4 MOA','0.125':'1/8 MOA','0.1':'0.1 MIL'})[E.click]||E.click].join(' · '));
+  set('hEnv',[esc(curP().scope||'No optic set'),`${E.sh}″ sight`,({'0.25':'1/4 MOA','0.125':'1/8 MOA','0.1':'0.1 MIL'})[E.click]||E.click,'Zero: '+esc((S.loads.find(l=>l.id===curP().zeroLoad)||{}).name||'not set')].join(' · '));
   const fs=fireSolution(L,S.shot);
   if(fs.err)set('hShot','Set a distance');
   else{const F=fsFmt(fs),w=num(S.shot.wind);set('hShot',`<b>${Math.round(fs.slant)} yd</b> · <span class="a">${F.elev}</span> · <span class="bl">${F.lr}</span>${w?` · ${w} mph @${S.shot.clock}`:' · no wind'}`)}
@@ -1864,5 +2285,239 @@ function secHints(){const L=sel(),E=S.env;
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+
+// re-lay out cards when the window width changes (laptop resize, phone rotation)
+let rzW=innerWidth,rzT=null;addEventListener('resize',()=>{if(Math.abs(innerWidth-rzW)<40)return;clearTimeout(rzT);rzT=setTimeout(()=>{rzW=innerWidth;if(window.CH_READY)render()},250)});
+
+// load chips: show a soft arrow on whichever side has more loads to swipe to
+var chipLastSel=null;
+function chipArrows(){const c=$('chips'),w=$('chipWrap');if(!c||!w)return;
+  w.classList.toggle('canL',c.scrollLeft>4);w.classList.toggle('canR',c.scrollLeft+c.clientWidth<c.scrollWidth-4)}
+function chipsAfterRender(){const c=$('chips');if(!c)return;
+  if(S.sel!==chipLastSel){chipLastSel=S.sel;const on=c.querySelector('.chip.on');
+    if(on){const l=on.offsetLeft-c.offsetLeft,r=l+on.offsetWidth;if(l<c.scrollLeft||r>c.scrollLeft+c.clientWidth)c.scrollTo({left:Math.max(0,l-40)})}}
+  requestAnimationFrame(chipArrows)}
+$('chips').addEventListener('scroll',chipArrows,{passive:true});
+addEventListener('resize',chipArrows);
+document.querySelectorAll('#chipWrap .chiparr').forEach(btn=>btn.onclick=()=>{const c=$('chips');c.scrollBy({left:(btn.classList.contains('l')?-1:1)*c.clientWidth*0.7,behavior:'smooth'})});
+chipsAfterRender();addEventListener("load",chipArrows);try{document.fonts.ready.then(chipArrows)}catch(e){}
+
+// ===== Settings sheet =====
+function openSettings(sec){const sh=$('setSheet');sh.hidden=false;fillPSel();document.documentElement.classList.add('sheet-open');fillThemes();fillSetLoads();fillDisplay();siInit();
+  const t={sight:'shSight',rifle:'shRifle',loads:'shLoads',disp:'shDisp',exp:'shExp',data:'shData'}[sec];
+  sh.querySelector('.shbody').scrollTop=0;if(t)setTimeout(()=>{try{$(t).scrollIntoView({block:'start'})}catch(e){}},30)}
+function closeSettings(){$('setSheet').hidden=true;document.documentElement.classList.remove('sheet-open')}
+function fillThemes(){const cur=themeId();
+  $('themeRow').innerHTML=Object.entries(THEMES).map(([id,t])=>`<button class="thm ${id===cur?'on':''}" data-theme-id="${id}" aria-pressed="${id===cur}"><span class="tsw" style="background:${t.bg};border-color:${t.line}"><i style="background:${t.acc}"></i><i style="background:${t.blue}"></i></span><span class="tnm">${esc(t.name)}</span></button>`).join('')}
+function fillSetLoads(){const s=$('setLoadSel');if(!s)return;s.innerHTML=S.loads.map(l=>`<option value="${l.id}">${esc(l.name)} · ${kindOf(l)}</option>`).join('');s.value=S.sel}
+$('setBtn').onclick=()=>$('setSheet').hidden?openSettings():closeSettings();
+$('setDone').onclick=closeSettings;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('setSheet').hidden)closeSettings()});
+$('themeRow').addEventListener('click',e=>{const b=e.target.closest('[data-theme-id]');if(!b)return;applyTheme(b.dataset.themeId);fillThemes();render();siDraw();toast(THEMES[themeId()].name)});
+$('setPSel').onchange=()=>{ROOT.pid=$('setPSel').value;['fPanel','pPanel','nPanel'].forEach(i=>$(i)&&($(i).hidden=true));
+  refreshAll();fillSetLoads();if(typeof siInit==='function')siInit();toast('Editing '+curP().name)};
+$('setLoadSel').onchange=()=>{S.sel=$('setLoadSel').value;S.all=false;fillForms();render();save()};
+tagLoadsNow();function tagLoadsNow(){ROOT.profiles.forEach(p=>(p.loads||[]).forEach(l=>{if(!l.cart)l.cart=p.cartridge||''}))}
+
+// ===== Sight-in grid: tap impacts on a 12"x12" target, get the group center and the turret adjustment =====
+const SI={pts:[],sel:-1,drag:-1,dist:null};
+function siOpen(){openSettings('sight')}
+function siInit(){
+  $('siLoad').innerHTML=S.loads.map(l=>`<option value="${l.id}">${esc(l.name)} · ${kindOf(l)}</option>`).join('');$('siLoad').value=S.sel;
+  if(!SI.dist)SI.dist=num(S.env.zero)||100;$('siDist').value=SI.dist;siDraw()}
+function siMode(){const L=sel(),zl=curP().zeroLoad;return (!zl||zl===L.id)?'zero':'check'}
+function siDraw(){const svg=$('siSvg'),T=k=>TH(k);let g='';
+  g+=`<rect x="-6" y="-6" width="12" height="12" fill="${T('field')}" stroke="${T('line')}" stroke-width=".06"/>`;
+  for(let i=-5;i<=5;i++){const major=i%3===0;const c=i===0?T('mute'):(major?T('line'):T('line'));const w=i===0?.05:(major?.04:.025);const op=i===0?1:(major?1:.85);
+    g+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="${c}" stroke-width="${w}" opacity="${op}"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="${c}" stroke-width="${w}" opacity="${op}"/>`}
+  [-6,-3,3,6].forEach(i=>{if(Math.abs(i)<6)g+=`<text x="${i}" y="6.45" font-size=".32" text-anchor="middle" fill="${T('mute')}">${Math.abs(i)}″</text><text x="-6.25" y="${i+.1}" font-size=".32" text-anchor="middle" fill="${T('mute')}">${Math.abs(i)}″</text>`});
+  g+=`<circle cx="0" cy="0" r=".5" fill="none" stroke="${T('acc')}" stroke-width=".05"/><path d="M-1 0H-.25M.25 0H1M0 -1V-.25M0 .25V1" stroke="${T('acc')}" stroke-width=".07"/>`;
+  const r=siResult();
+  if(r&&r.want&&(Math.abs(r.want.y)>.05)){g+=`<circle cx="0" cy="${-r.want.y}" r=".32" fill="none" stroke="${T('blue')}" stroke-width=".05" stroke-dasharray=".12 .08"/>`}
+  if(r){g+=`<line x1="${r.cx}" y1="${-r.cy}" x2="0" y2="${r.want?-r.want.y:0}" stroke="${T('blue')}" stroke-width=".04" stroke-dasharray=".15 .1"/><g><circle cx="${r.cx}" cy="${-r.cy}" r=".42" fill="none" stroke="${T('blue')}" stroke-width=".07"/><path d="M${r.cx-.6} ${-r.cy}H${r.cx+.6}M${r.cx} ${-r.cy-.6}V${-r.cy+.6}" stroke="${T('blue')}" stroke-width=".05"/></g>`}
+  SI.pts.forEach((p,i)=>{const on=i===SI.sel;g+=`<g><circle cx="${p.x}" cy="${-p.y}" r=".22" fill="${T('bg')}" stroke="${on?T('ink'):T('acc')}" stroke-width="${on?.09:.06}"/>${on?`<circle cx="${p.x}" cy="${-p.y}" r=".42" fill="none" stroke="${T('ink')}" stroke-width=".03" opacity=".7"/>`:''}<text x="${p.x+.32}" y="${-p.y-.28}" font-size=".3" fill="${T('ink')}">${i+1}</text></g>`});
+  svg.innerHTML=g;siOut(r)}
+function siResult(){const n=SI.pts.length;if(!n)return null;const L=sel();
+  const cx=SI.pts.reduce((s,p)=>s+p.x,0)/n, cy=SI.pts.reduce((s,p)=>s+p.y,0)/n;
+  let es=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)es=Math.max(es,Math.hypot(SI.pts[i].x-SI.pts[j].x,SI.pts[i].y-SI.pts[j].y));
+  const d=num(SI.dist)||100, moaIn=d/100*MOA_IN, mode=siMode();
+  let want={x:0,y:0};
+  if(mode==='zero'&&valid(L)&&Math.abs(d-num(S.env.zero))>1){const pr=solve({...L,mv:num(L.mv),bc:num(L.bc),weight:num(L.weight)},envOf(S.env,0),[d])[0];if(pr)want={x:0,y:pr.dropIn}}
+  return {n,cx,cy,es,d,moaIn,mode,want,upMOA:(want.y-cy)/moaIn,rightMOA:(want.x-cx)/moaIn}}
+function siOut(r){const o=$('siOut'),btn=$('siConfirm'),mode=siMode(),L=sel(),zl=S.loads.find(l=>l.id===curP().zeroLoad);
+  $('siMode').innerHTML=mode==='zero'?`<b>ZERO LOAD</b> Dial the scope until ${esc(L.name)} hits the center.${zl?'':' It becomes this rifle’s zero load.'}`
+    :`<b>OTHER LOAD</b> Don’t touch the turrets. This records where ${esc(L.name)} hits compared to your zero load, ${esc(zl?zl.name:'')}. <button class="lnk" id="siMakeZero">Make this the zero load instead</button>`;
+  const mk=$('siMakeZero');if(mk)mk.onclick=()=>{setZeroLoad(L.id);siDraw()};
+  if(!r){o.innerHTML=`<div class="sihint">Shoot a group of 3 to 5 at <b>${num(SI.dist)||100} yd</b> with the crosshair on the center, then tap each hole on the grid.</div>`;btn.hidden=true;return}
+  const mil=S.env.units==='mil',click=num(S.env.click)||0.25,u=mil?'MIL':'MOA';
+  const f=v=>mil?v*MOA2MIL:v, cl=v=>Math.round(Math.abs(f(v))/click);
+  const inStr=(v,pos,neg)=>Math.abs(v)<.05?'centered':`${Math.abs(v).toFixed(1)}″ ${v>0?pos:neg}`;
+  const grp=`${r.n} shot${r.n===1?'':'s'}${r.n>1?` · group ${r.es.toFixed(2)}″ (${(r.es/r.moaIn).toFixed(2)} MOA)`:''}`;
+  const ctr=`Center: ${inStr(r.cy,'high','low')}, ${inStr(r.cx,'right','left')}`;
+  if(mode==='check'){o.innerHTML=`<div class="sigrp">${grp}</div><div class="sictr">${ctr}</div><div class="sinote">Saving this updates ${esc(L.name)}’s DOPE and fire solution to match where it actually hits.</div>`;
+    btn.hidden=false;btn.textContent='Save where this load hits';return}
+  const ue=cl(r.upMOA), re=cl(r.rightMOA), done=ue===0&&re===0;
+  const wantNote=Math.abs(r.want.y)>.05?`<div class="sinote">At ${r.d} yd this load should hit ${Math.abs(r.want.y).toFixed(1)}″ ${r.want.y<0?'low':'high'} for your ${num(S.env.zero)} yd zero (dashed ring), so that’s the target.</div>`:'';
+  o.innerHTML=`<div class="sigrp">${grp}</div><div class="sictr">${ctr}</div>${wantNote}`+(done?`<div class="sidone">✓ Zeroed. Less than half a click off in both directions.</div>`
+    :`<div class="siadj"><div class="sa e"><span>ELEVATION</span><b>${ue?`${r.upMOA>0?'UP':'DOWN'} ${Math.abs(f(r.upMOA)).toFixed(mil?1:2)}`:'—'}</b><i>${ue?`${ue} click${ue===1?'':'s'} ${r.upMOA>0?'up':'down'}`:'no change'}</i></div>
+       <div class="sa w"><span>WINDAGE</span><b>${re?`${r.rightMOA>0?'RIGHT':'LEFT'} ${Math.abs(f(r.rightMOA)).toFixed(mil?1:2)}`:'—'}</b><i>${re?`${re} click${re===1?'':'s'} ${r.rightMOA>0?'right':'left'}`:'no change'}</i></div></div>
+       <div class="sinote">${u} at ${r.d} yd · turn each turret the direction shown (UP / RIGHT on the turret moves the hits up / right).${r.n<3?' One or two shots can mislead; 3 to 5 is better.':''}</div>`);
+  btn.hidden=false;btn.textContent=done?'Confirm zero':'Confirm scope adjustment'}
+function siPt(e){const svg=$('siSvg'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+  const c=v=>Math.max(-6,Math.min(6,Math.round(v*20)/20));return {x:c(q.x),y:c(-q.y)}}
+// tap = add a hit (tap an unselected hit to select it, tap the selected one again to stack another hole); press and drag a hit to move it
+$('siSvg').addEventListener('pointerdown',e=>{e.preventDefault();const p=siPt(e);
+  let hit=-1,best=.4;SI.pts.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<best){best=d;hit=i}});
+  SI.down={p,hit,near:best<=.08,id:e.pointerId};SI.drag=-1;try{$('siSvg').setPointerCapture(e.pointerId)}catch(x){}});
+$('siSvg').addEventListener('pointermove',e=>{const D=SI.down;if(!D)return;e.preventDefault();const p=siPt(e);
+  if(SI.drag<0){if(D.hit<0||Math.hypot(p.x-D.p.x,p.y-D.p.y)<.12)return;SI.drag=D.hit;SI.sel=D.hit}
+  SI.pts[SI.drag]=p;siDraw()});
+$('siSvg').addEventListener('pointerup',e=>{const D=SI.down;SI.down=null;if(!D)return;
+  if(SI.drag>=0){SI.drag=-1;return}
+  if(D.hit>=0&&D.near&&SI.sel!==D.hit){SI.sel=D.hit}else{SI.pts.push(D.p);SI.sel=SI.pts.length-1}
+  siDraw()});
+$('siSvg').addEventListener('pointercancel',()=>{SI.down=null;SI.drag=-1});
+$('siUndo').onclick=()=>{SI.pts.pop();SI.sel=-1;siDraw()};
+$('siDel').onclick=()=>{if(SI.sel<0)return toast('Tap a hit first to select it');SI.pts.splice(SI.sel,1);SI.sel=-1;siDraw()};
+$('siClear').onclick=()=>{SI.pts=[];SI.sel=-1;siDraw()};
+document.querySelectorAll('#si [data-sd]').forEach(bt=>bt.onclick=()=>{SI.dist=Math.max(10,(num($('siDist').value)||100)+num(bt.dataset.sd));$('siDist').value=SI.dist;siDraw()});
+$('siDist').addEventListener('input',()=>{SI.dist=num($('siDist').value)||0;siDraw()});
+$('siLoad').onchange=()=>{S.sel=$('siLoad').value;S.all=false;fillForms();render();save();siDraw()};
+$('siConfirm').onclick=()=>{const r=siResult();if(!r)return;const L=sel(),P=curP(),today=new Date().toISOString().slice(0,10);
+  if(r.mode==='check'){L.poi={dist:r.d,unit:'in',v:+Math.abs(r.cy).toFixed(2),vDir:r.cy<0?'low':'high',h:+Math.abs(r.cx).toFixed(2),hDir:r.cx<0?'left':'right',date:today,ref:P.zeroLoad};
+    fillForms();render();save();SI.pts=[];SI.sel=-1;siDraw();toast(`Saved where ${L.name} hits`);return}
+  if(!P.zeroLoad)P.zeroLoad=L.id;
+  const mil=S.env.units==='mil',click=num(S.env.click)||0.25,f=v=>mil?v*MOA2MIL:v;
+  const done=Math.round(Math.abs(f(r.upMOA))/click)===0&&Math.round(Math.abs(f(r.rightMOA))/click)===0;
+  L.sightIns=(L.sightIns||[]).concat({date:today,dist:r.d,shots:r.n,up:+r.upMOA.toFixed(2),right:+r.rightMOA.toFixed(2),zeroed:done}).slice(-12);
+  delete L.poi;if(done)L.zeroConfirmed=today;
+  const moved=done?0:turretMoved(r.upMOA,r.rightMOA,L.id);
+  fillForms();render();save();SI.pts=[];SI.sel=-1;siDraw();
+  toast(done?`Zero confirmed for ${L.name}`:`Logged. Dial ${dialStr(r.upMOA,r.rightMOA)}, then shoot a new group to confirm.${moved?` ${moved} other load${moved===1?'':'s'} updated for the turret change.`:''}`)};
+function siLastUI(){const el=$('siLast'),L=sel();if(!el||!L)return;const s=(L.sightIns||[]).slice(-1)[0];el.hidden=!s;if(!s)return;
+  const lr=v=>`${v>0?'R':'L'} ${Math.abs(v).toFixed(2)}`, ud=v=>`${v>0?'U':'D'} ${Math.abs(v).toFixed(2)}`;
+  el.innerHTML=s.zeroed?`Sight-in: zero confirmed ${s.date} at ${s.dist} yd (${s.shots} shots).`:`Last sight-in ${s.date} at ${s.dist} yd: dialed ${ud(s.up)} and ${lr(s.right)} MOA (${s.shots} shots).`}
+$('siFromZc').onclick=()=>openSettings('sight');
+
+// ===== Display settings: night mode, chart range, table columns =====
+function fillDisplay(){if(!$('dsMax'))return;$('dsMax').textContent=num(S.env.maxr)+' yd';
+  const UC=colPrefs();$('dsCols').innerHTML=[['clk','Clicks'],['drop','Drop'],['raw','Raw (with zero check)'],['ef','FPS / Ft-lb']].map(([k,t])=>`<button class="btn ${UC[k]!==false?'on':''}" data-col="${k}" aria-pressed="${UC[k]!==false}">${t}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-maxr]');if(!b)return;const v=Math.max(300,Math.min(1500,Math.round((num(S.env.maxr)+Number(b.dataset.maxr))/100)*100));if(v===num(S.env.maxr))return;
+  S.env.maxr=v;if(num(S.shot.dist)>v)S.shot.dist=v;render();save();fillDisplay()});
+document.addEventListener('click',e=>{if(e.target.closest('#dsCols [data-col]'))setTimeout(fillDisplay,0)});
+
+// ===== Help: first-run welcome + tour, first-time tips, and ? buttons (written for brand-new shooters) =====
+const HELP={
+ welcome:{t:'Welcome to Dial & Hold',pages:[
+  {h:'What this app does',p:'Bullets drop and drift on their way to the target. This app tells you exactly how far to turn your scope’s knobs (or where to aim) so the bullet lands where the crosshair is, at any distance.'},
+  {h:'Getting set up (about 10 minutes)',ol:['Tap the <b>gear</b> (top right) and fill in your <b>rifle</b>: its name, scope, sight height and click value.','Add the <b>ammo</b> you shoot. Pick it from the factory list on the box, or enter your own.','<b>Zero</b> the rifle with the sight-in grid, so the bullet hits where you aim at 100 yards.','Back on this screen, set the <b>distance</b> and <b>wind</b>. The big numbers tell you what to dial.']},
+  {h:'Words you’ll see',dl:[['Zero','The distance where your bullet hits exactly where the crosshair is, usually 100 yards.'],['Dial','Turning a knob (turret) on your scope to move where the bullet hits.'],['Click','One small step of a turret knob. You’ll feel and hear it.'],['MOA','Minute of angle, the unit most scope knobs use. 1 MOA is about 1 inch at 100 yards, 2 inches at 200, and so on.'],['DOPE','Your cheat sheet: how much to dial at each distance.'],['Hold','Aiming high, low or to the side instead of dialing.']]},
+  {h:'Help is always here',p:'Look for the small <span class="qh qh-demo">?</span> buttons. Tap one any time to see what that part does. You can also replay this tour from Settings → Display.'}]},
+ rifle:{t:'Rifle picker',short:'Choose which rifle you’re shooting. Everything on the screen updates for that rifle.',pages:[
+  {h:'Pick your rifle',p:'If you have more than one rifle, choose it here. Each rifle keeps its own ammo, zero and settings.'},
+  {h:'The strip under it',p:'These boxes show the settings being used right now: your zero distance, the altitude and temperature, and whether your scope uses MOA or MIL. Tap <b>SYNC</b> to back up your data.'},
+  {h:'Adding or changing a rifle',p:'Tap the gear (top right) and go to <b>Rifle</b>.'}]},
+ status:{t:'Status strip',short:'A quick look at the settings in use: zero distance, air conditions and units.'},
+ range:{t:'Range Mode',short:'A big-number screen made for when you’re behind the rifle.',pages:[
+  {h:'When to use it',p:'Open Range Mode when you’re about to shoot. It shows only what you need, in big numbers that are easy to read.'},
+  {h:'How to use it',ol:['Pick your ammo at the top.','Set the distance with the − and + buttons (use your rangefinder’s number).','Set the wind speed and tap the clock face where the wind is coming from.','Dial the <b>ELEVATION</b> number on your top knob and the <b>L/R</b> number on your side knob, or hold that much.']},
+  {h:'Buttons up top',p:'<b>☾</b> switches to red night mode so your eyes stay used to the dark. <b>BENCH MODE</b> takes you back to the full screen.'}]},
+ loads:{t:'Your loads (ammo)',short:'Each button is one kind of ammo for this rifle. Tap one to see its numbers.',pages:[
+  {h:'Pick your ammo',p:'Every type of ammo flies differently, so choose the one you’re actually shooting. Swipe sideways, or tap the arrows, if you have more.'},
+  {h:'FACTORY or CUSTOM',dl:[['FACTORY','Data straight from the ammo box. It stays exactly as the maker lists it.'],['CUSTOM','Your own data: a handload, or a factory load you’ve fine-tuned. Changing a factory load makes a custom copy, so the original is never lost.']]},
+  {h:'Adding ammo',p:'Tap the gear (top right), then <b>Loads → + Add load</b>. <b>Show all cards</b> shows every load on one screen.'}]},
+ fire:{t:'Your fire solution',short:'The big numbers tell you how far to turn your scope knobs for this shot.',pages:[
+  {h:'ELEVATION: up and down',p:'Turn the <b>top knob</b> on your scope this many MOA in the direction shown. <b>U</b> means turn it toward “UP” and the clicks tell you how many clicks. If it says <b>HOLD LOW</b>, the target is close enough that you can’t dial down past zero: aim that much below the target instead.'},
+  {h:'L/R: left and right',p:'Turn the <b>side knob</b> this much. <b>R</b> means turn it toward “R” (right). This covers the wind pushing the bullet, plus any difference in where this ammo hits compared to your zero load.'},
+  {h:'Range, wind and angle',ol:['<b>Range</b>: the distance to your target in yards. Use a rangefinder.','<b>Wind</b>: wind speed in miles per hour. A wind meter helps; otherwise estimate it.','<b>Angle</b>: how steeply you’re shooting up or down hill. Many rangefinders show it. Leave it at 0 if you’re not sure.']},
+  {h:'Wind from (o’clock)',p:'Picture a clock with the target at 12. Wind blowing from your right is 3 o’clock, from your left is 9. Wind from straight behind (6) or ahead (12) barely moves the bullet; wind from 3 or 9 moves it the most.'},
+  {h:'The small numbers',dl:[['Drop','How far the bullet falls below your line of sight, in inches.'],['Vel','How fast the bullet is still going, in feet per second.'],['Ft-lb','How hard it hits (energy). Hunters use a minimum to make sure the animal is taken cleanly.'],['TOF','Time of flight: seconds until the bullet arrives.']]}]},
+ env:{t:'Environment',short:'Thin or cold air changes how far the bullet drops.',pages:[
+  {h:'Why it matters',p:'Bullets drop less in thin air (high up in the mountains) and a little more in cold, heavy air. Getting these close makes your numbers more accurate past about 300 yards.'},
+  {h:'What to enter',ol:['<b>Altitude</b>: how high you are, in feet. Tap <b>Use my location</b> to fill it in automatically.','<b>Temperature</b>: the air temperature right now.','<b>Station pressure</b> and <b>density altitude</b> are for shooters with a weather meter. If you don’t have one, leave <b>Air from</b> set to altitude.']},
+  {h:'Min energy',p:'The least energy (ft-lb) you want the bullet to have when it hits an animal. The app warns you when a shot is farther than that. Many hunters use about 1,000 ft-lb for deer and 1,500 ft-lb for elk; check your own state’s guidance.'}]},
+ chart:{t:'Trajectory chart',short:'A picture of the bullet’s path. Drag across it to read any distance.',pages:[
+  {h:'Reading it',p:'The line shows the bullet dropping as it travels. Slide your finger along it to see the numbers at any distance. Your range setting moves with it.'},
+  {h:'The tabs',p:'<b>DROP</b> shows the bullet’s path, <b>VELOCITY</b> its speed and <b>ENERGY</b> how hard it hits. Dashed lines mark limits like your minimum energy.'}]},
+ table:{t:'DOPE table',short:'Your cheat sheet: what to dial at every distance.',pages:[
+  {h:'How to read it',p:'Find your distance in the left column. <b>ELEV</b> is how far to turn the top knob; <b>CLICKS</b> is the same thing counted in clicks (U = up). <b>L/R</b> is the side knob. The highlighted row is your zero distance.'},
+  {h:'Colors',p:'Red numbers are warnings: the bullet is too slow to open up reliably, or has less energy than your minimum. Change which columns show in Settings → Display.'},
+  {h:'Take it with you',p:'Print it as a full page or a 3×5 card to tape to your rifle stock, from Settings → Export & print.'}]},
+ theme:{t:'Theme',short:'Pick the colors you like. The app icon changes to match.'},
+ setRifle:{t:'Rifle setup',short:'Tell the app about your rifle and scope. These numbers matter for accuracy.',pages:[
+  {h:'Sight height',p:'The distance from the center of the barrel to the center of the scope, in inches. Measure from the middle of the scope’s front lens down to the middle of the barrel. Most hunting rifles are between 1.5 and 2 inches.'},
+  {h:'Click value',p:'How much one click of your scope knob moves the bullet. It’s printed on the knob or in the scope’s manual. Most hunting scopes are <b>1/4 MOA</b>. If it says MRAD or MIL, pick <b>0.1 MIL</b>.'},
+  {h:'Zero load and zero distance',p:'The <b>zero load</b> is the ammo you sighted your scope in with. It always hits the center. Your other loads are measured against it. The <b>zero distance</b> is how far away you sighted in, usually 100 yards.'},
+  {h:'Name, cartridge, barrel',p:'Tap <b>Edit name, cartridge, barrel</b> for the rest. The cartridge (like 6.5 Creedmoor) decides which ammo can go on this rifle, so it’s locked once you’ve added loads.'}]},
+ setLoads:{t:'Loads (ammo)',short:'Add the ammo you shoot and adjust its details.',pages:[
+  {h:'Adding ammo',ol:['Tap <b>+ Add load</b>.','<b>Factory ammo</b>: pick the box you bought. Enter your barrel length and the app estimates your speed.','<b>Custom / handload</b>: enter your own bullet weight, BC and speed.']},
+  {h:'Editing',p:'Choose a load under <b>Edit load</b>, then open <b>Load Data</b>. Changing the speed, BC, weight, name or powder on a factory load makes a <b>custom</b> copy. The factory one stays as it was.'}]},
+ mv:{t:'Muzzle velocity',short:'How fast the bullet leaves the barrel. It’s the biggest factor in your numbers.',pages:[
+  {h:'What it is',p:'The bullet’s speed in feet per second as it leaves the muzzle. The box number comes from a 24-inch test barrel, so yours is usually a little different.'},
+  {h:'Getting it right',p:'A <b>chronograph</b> measures your real speed. Shoot 5 to 10 shots over it and enter the average, then check <b>MV measured with my chronograph</b>. Until then, the app marks it <b>est</b> (estimated).'}]},
+ zc:{t:'Where it hits vs. your zero',short:'For ammo that isn’t your zero load: record where it hits compared to your zero.',pages:[
+  {h:'Why',p:'Different ammo hits in slightly different spots, even with the same scope settings. Recording the difference lets the app correct every number for this ammo.'},
+  {h:'How',ol:['Leave your scope knobs at your zero.','Aim at the center and shoot 3 to 5 shots of this ammo.','Use the <b>sight-in grid</b> to tap where they hit (easiest), or type how far high or low and left or right the group landed.']},
+  {h:'Your zero load',p:'The zero load itself doesn’t need this. It hits center by definition.'}]},
+ bc:{t:'Bullet & ballistics',short:'The bullet’s weight and how well it slips through the air.',pages:[
+  {h:'BC (ballistic coefficient)',p:'A number for how streamlined the bullet is. Higher means it holds speed better, drops less and drifts less in the wind. It’s on the ammo box or the maker’s website.'},
+  {h:'G1 or G7',p:'Makers list BC as G1, G7 or both. Use either, but pick the matching type. G7 numbers are about half the G1 number; the app warns you if they look mixed up.'},
+  {h:'Expansion minimum',p:'Hunting bullets need enough speed to open up. The app flags distances where the bullet is slower than this.'}]},
+ comp:{t:'Components',short:'Optional notes for people who load their own ammo.',pages:[{h:'For handloaders',p:'Powder, charge weight and notes. If you shoot factory ammo you can ignore this.'}]},
+ sight:{t:'Sight-in grid',short:'Zero your scope, or record where other ammo hits, by tapping your bullet holes.',pages:[
+  {h:'Before you start',p:'Shoot only where it’s safe, with a solid backstop. If the scope is brand new or was just mounted, have it bore-sighted first so you start on paper.'},
+  {h:'Zeroing (your zero load)',ol:['Pick your zero load and the distance you’re shooting (25 or 100 yards are common).','Aim at the center and fire 3 to 5 careful shots.','Tap each hole on the grid. Drag a dot to fine-tune it.','Turn your knobs the direction and number of clicks shown.','Tap <b>Confirm scope adjustment</b>, shoot again and repeat until it says <b>✓ Zeroed</b>.']},
+  {h:'Other ammo',p:'For any load that isn’t your zero load, don’t touch the knobs. Shoot a group, tap the holes and tap <b>Save where this load hits</b>. The app adjusts that ammo’s numbers.'},
+  {h:'Shooting at 25 yards',p:'At 25 yards the bullet should hit a little low for a 100-yard zero. The dashed ring shows where, and the app aims you at that ring instead of dead center.'}]},
+ display:{t:'Display',short:'Night mode, how far the chart goes and which table columns show.',pages:[
+  {h:'Options',dl:[['Night mode','Turns the screen red so it doesn’t ruin your eyes’ adjustment to the dark.'],['Chart & table out to','The farthest distance shown.'],['Columns','Hide table columns you don’t need. Fewer columns means bigger numbers.'],['Tips','Bring back the welcome tour and the first-time tips.']]}]},
+ export:{t:'Export & print',short:'Print your DOPE as a full page or a small card for your rifle.',pages:[
+  {h:'Options',p:'<b>Full page</b> fits a binder or range bag. A <b>3×5 card</b> can be taped to your rifle stock or kept in a pocket. Choose PDF to print, or an image to keep on your phone.'}]},
+ data:{t:'Sync & backup',short:'Keep a copy of your data and move it to another phone.',pages:[
+  {h:'Backups',p:'Your data lives only on this phone. Tap <b>Download backup</b> now and then and save the file somewhere safe, like iCloud Drive. If you delete the app or get a new phone, tap <b>Import backup</b> to get everything back.'}]}
+};
+const HKEY='dh_help';let HS={};try{HS=JSON.parse(localStorage.getItem(HKEY))||{}}catch(e){}
+const hsave=()=>{try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch(e){}};
+function helpBody(pg){let s=`<h4>${pg.h}</h4>`;if(pg.p)s+=`<p>${pg.p}</p>`;if(pg.ol)s+=`<ol>${pg.ol.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(pg.dl)s+=`<dl>${pg.dl.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;return s}
+let HV={id:null,i:0,tour:null};
+function showHelp(id,i=0){const H=HELP[id];if(!H)return;const pages=H.pages||[{h:H.t,p:H.short}];HV={...HV,id,i:Math.max(0,Math.min(i,pages.length-1))};
+  const pg=pages[HV.i],n=pages.length,ov=$('helpOv');ov.hidden=false;ov.classList.remove('tour');
+  $('helpCard').innerHTML=`<div class="hhead"><span class="hk">HELP</span><b>${H.t}</b><button class="hx" id="helpX" aria-label="Close help">✕</button></div><div class="hbody">${helpBody(pg)}</div>
+   <div class="hfoot">${n>1?`<span class="hdots">${pages.map((_,k)=>`<i class="${k===HV.i?'on':''}"></i>`).join('')}</span>`:'<span></span>'}
+   <span class="hbtns">${HV.i>0?'<button class="btn" id="helpPrev">Back</button>':''}${HV.i<n-1?'<button class="btn pri" id="helpNext">Next</button>':'<button class="btn pri" id="helpDone">Got it</button>'}</span></div>`;
+  $('helpX').onclick=closeHelp;const nx=$('helpNext'),pv=$('helpPrev'),dn=$('helpDone');
+  if(nx)nx.onclick=()=>showHelp(id,HV.i+1);if(pv)pv.onclick=()=>showHelp(id,HV.i-1);
+  if(dn)dn.onclick=()=>{closeHelp();if(id==='welcome'&&!HS.toured)startTour()};
+  HS['seen_'+id]=1;hsave()}
+function closeHelp(){$('helpOv').hidden=true;document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));HV.tour=null}
+// guided tour of the main screen
+const TOUR=[['.rigbar','rifle'],['#hudStrip','status'],['.hudbar','range'],['.loadsblk','loads'],['.card .hero','fire'],['.card .fctl','fire',2],['.card .envdd','env'],['.card .trajhead','chart'],['.card .tblwrap','table'],['#setBtn','gear']];
+HELP.gear={t:'Settings',short:'Tap the gear for everything else: your rifle, ammo, the sight-in grid, colors, printing and backups.'};
+function startTour(k=0){const steps=TOUR.filter(([s])=>document.querySelector(s));if(!steps.length)return;HS.toured=1;hsave();tourStep(steps,k)}
+function tourStep(steps,k){document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
+  if(k>=steps.length)return closeHelp();const [sel,id]=steps[k],el=document.querySelector(sel),H=HELP[id];
+  el.classList.add('tour-hl');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){el.scrollIntoView()}
+  const ov=$('helpOv');ov.hidden=false;ov.classList.add('tour');HV.tour=k;
+  const low=el.getBoundingClientRect().top>innerHeight*.55;ov.classList.toggle('top',false);
+  $('helpCard').innerHTML=`<div class="hhead"><span class="hk">TOUR ${k+1}/${steps.length}</span><b>${H.t}</b><button class="hx" id="helpX" aria-label="End tour">✕</button></div>
+   <div class="hbody"><p>${H.short||''}</p>${H.pages&&id!=='gear'?`<button class="lnk" id="tourMore">More about this</button>`:''}</div>
+   <div class="hfoot"><button class="btn" id="tourSkip">Skip tour</button><span class="hbtns">${k>0?'<button class="btn" id="tourPrev">Back</button>':''}<button class="btn pri" id="tourNext">${k===steps.length-1?'Finish':'Next'}</button></span></div>`;
+  $('helpX').onclick=$('tourSkip').onclick=closeHelp;$('tourNext').onclick=()=>tourStep(steps,k+1);if($('tourPrev'))$('tourPrev').onclick=()=>tourStep(steps,k-1);
+  const m=$('tourMore');if(m)m.onclick=()=>{document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));showHelp(id)}}
+// ? buttons anywhere: <button class="qh" data-help="id">
+document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(!b)return;e.preventDefault();e.stopPropagation();showHelp(b.dataset.help)},true);
+$('helpOv').addEventListener('click',e=>{if(e.target.id==='helpOv'&&!HV.tour&&HV.tour!==0)closeHelp()});
+// first-time tips inside Settings sections and Range Mode
+function tipsInline(){document.querySelectorAll('[data-tip]').forEach(box=>{box.hidden=true;box.innerHTML=''})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tipok]');if(!b)return;HS['tip_'+b.dataset.tipok]=1;hsave();tipsInline()});
+function resetTips(){HS={};hsave();setTimeout(()=>{closeSettings();showHelp('welcome')},300)}
+$('tipsReset').onclick=resetTips;
+
+const _openSettings=openSettings;openSettings=function(sec){_openSettings(sec);tipsInline()};$('setBtn').onclick=()=>$('setSheet').hidden?openSettings():closeSettings();
+if(!HS.seen_welcome)setTimeout(()=>showHelp('welcome'),600);
+
+// home-screen shortcuts (long-press the icon on Android): ?go=range or ?go=sight
+try{const go=new URLSearchParams(location.search).get('go');if(go==='range')setTimeout(rmOpen,400);else if(go==='sight')setTimeout(()=>openSettings('sight'),400)}catch(e){}
 </script><script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body></html>
